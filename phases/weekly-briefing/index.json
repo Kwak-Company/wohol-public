@@ -1,0 +1,70 @@
+{
+  "project": "워홀닷컴",
+  "phase": "weekly-briefing",
+  "steps": [
+    {
+      "step": 0,
+      "name": "briefing-pages",
+      "status": "completed",
+      "verify": [
+        [
+          "pnpm",
+          "--filter",
+          "web",
+          "check:briefings"
+        ],
+        [
+          "pnpm",
+          "--filter",
+          "web",
+          "check:guides"
+        ],
+        [
+          "pnpm",
+          "--filter",
+          "web",
+          "lint"
+        ],
+        [
+          "pnpm",
+          "--filter",
+          "web",
+          "build"
+        ]
+      ],
+      "started_at": "2026-12-06T11:58:18+09:00",
+      "completed_at": "2026-12-06T12:11:10+09:00",
+      "summary": "Step 0 (briefing-pages)는 끝났고, 완료 조건 네 가지를 모두 확인했습니다. 지시대로 커밋하지 않았고 Phase 인덱스도 고치지 않았습니다."
+    },
+    {
+      "step": 1,
+      "name": "first-briefing-issue",
+      "status": "completed",
+      "verify": [
+        [
+          "pnpm",
+          "--filter",
+          "web",
+          "check:briefings"
+        ],
+        [
+          "pnpm",
+          "--filter",
+          "web",
+          "lint"
+        ],
+        [
+          "pnpm",
+          "--filter",
+          "web",
+          "build"
+        ]
+      ],
+      "started_at": "2026-12-06T12:11:11+09:00",
+      "blocked_at": "2026-12-06T12:12:12+09:00",
+      "completed_at": "2026-12-06T13:05:00+09:00",
+      "summary": "실행기 세션은 웹 접근이 막혀 blocked. 메인 세션에서 공식 원문(내무부 출처 대장, F2026L01607 법령, RBA, ABS, AIP, BoM, Cotality, eSafety, ABC·VEC)을 확인해 2026-12-07 회를 작성. 홈 맨 위 넘김 띠(3.5초, 멈춤·움직임 줄이기 지원) 추가. check:briefings·check:guides·lint·build 종료 코드 0."
+    }
+  ],
+  "created_at": "2026-12-06T00:00:00+09:00"
+}

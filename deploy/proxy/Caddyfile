@@ -1,0 +1,27 @@
+# 인증서는 Caddy가 Let's Encrypt에서 자동 발급·갱신한다. DNS가 이 서버를 가리켜야 발급된다.
+wohol.co.kr {
+	encode zstd gzip
+
+	# HSTS는 처음에는 하루로 시작하고, HTTPS 동작을 확인한 뒤 늘린다.
+	header {
+		Strict-Transport-Security "max-age=86400"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	# API는 X-Forwarded-For의 마지막 주소로 외부 접속자를 구분해 공개 현황에 IP별 제한을 건다.
+	# trusted_proxies를 설정하면 접속자가 이 값을 위조할 수 있으니 docs/backend/IMPLEMENTATION_NOTES.md를 먼저 본다.
+	handle /api/* {
+		reverse_proxy api:3001
+	}
+
+	handle {
+		reverse_proxy web:3000
+	}
+}
+
+# 쿠키·카카오 리디렉션이 단일 출처를 전제로 하므로 www는 루트 도메인으로 통일한다.
+www.wohol.co.kr {
+	redir https://wohol.co.kr{uri} permanent
+}

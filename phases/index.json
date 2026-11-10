@@ -1,0 +1,22 @@
+{
+  "phases": [
+    {
+      "dir": "first-release-foundation",
+      "status": "pending"
+    },
+    {
+      "dir": "tips-guides",
+      "status": "completed"
+    },
+    {
+      "dir": "second-visa-calculator",
+      "status": "completed",
+      "completed_at": "2026-12-06T13:21:14+09:00"
+    },
+    {
+      "dir": "weekly-briefing",
+      "status": "completed",
+      "completed_at": "2026-12-06T13:05:00+09:00"
+    }
+  ]
+}

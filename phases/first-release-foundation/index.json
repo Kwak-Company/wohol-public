@@ -1,0 +1,12 @@
+{
+  "project": "워홀닷컴",
+  "phase": "first-release-foundation",
+  "steps": [
+    { "step": 0, "name": "workspace-app-setup", "status": "completed", "verify": [["pnpm", "--filter", "web", "build"], ["pnpm", "--filter", "api", "build"]] },
+    { "step": 1, "name": "kakao-jwt-auth", "status": "completed", "verify": [["pnpm", "--filter", "api", "test"], ["pnpm", "--filter", "api", "build"]] },
+    { "step": 2, "name": "case-model-and-public-status", "status": "completed", "verify": [["pnpm", "--filter", "api", "test"], ["pnpm", "--filter", "api", "build"], ["pnpm", "--filter", "web", "build"]] },
+    { "step": 3, "name": "txt-import", "status": "completed", "verify": [["pnpm", "--filter", "api", "test"], ["pnpm", "--filter", "api", "build"]] },
+    { "step": 4, "name": "backup-and-compose", "status": "pending", "verify": [["docker", "compose", "-f", "deploy/web/compose.yml", "config", "--quiet"], ["docker", "compose", "-f", "deploy/api/compose.yml", "config", "--quiet"], ["docker", "compose", "-f", "deploy/db/compose.yml", "config", "--quiet"], ["pnpm", "--filter", "web", "build"], ["pnpm", "--filter", "api", "build"]] },
+    { "step": 5, "name": "parallel-cicd", "status": "pending", "verify": [["python3", "-m", "unittest", "discover", "-s", "scripts", "-p", "test_*.py"], ["docker", "compose", "-f", "deploy/web/compose.yml", "config", "--quiet"], ["docker", "compose", "-f", "deploy/api/compose.yml", "config", "--quiet"]] }
+  ]
+}

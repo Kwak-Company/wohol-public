@@ -1,0 +1,49 @@
+# PostgreSQL은 웹·API 배포와 독립된 지속 서비스다. 앱 배포 때 재생성하지 않는다.
+# DB에 접근할 수 있는 것은 wohol-db 네트워크에 붙은 api뿐이다. 호스트 포트는 열지 않는다.
+name: wohol-db
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    env_file: /opt/wohol/env/db.env
+    environment:
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - /var/lib/wohol/data/postgres:/var/lib/postgresql/data
+      - ./init:/docker-entrypoint-initdb.d:ro
+    # dbadmin 은 포트 게시용이다. db 네트워크는 internal 이라 그것만으로는 호스트 포트를 열 수 없다.
+    # 호스트의 127.0.0.1 에만 열리므로 인터넷에서는 보이지 않고, 운영자는 SSM 포트 포워딩으로만 접속한다.
+    networks: [db, dbadmin]
+    ports:
+      - '127.0.0.1:5432:5432'
+    shm_size: 128mb
+    mem_limit: 512m
+    # 2GB 서버에서 웹·API와 메모리를 나눠 쓰도록 낮춘 설정.
+    command:
+      - postgres
+      - -c
+      - shared_buffers=128MB
+      - -c
+      - effective_cache_size=384MB
+      - -c
+      - work_mem=4MB
+      - -c
+      - maintenance_work_mem=64MB
+      - -c
+      - max_connections=50
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres -d wohol']
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 20s
+    security_opt: ['no-new-privileges:true']
+
+networks:
+  db:
+    external: true
+    name: wohol-db
+  dbadmin:
+    external: true
+    name: wohol-dbadmin

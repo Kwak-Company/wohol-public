@@ -1,0 +1,29 @@
+# 웹(Next.js). edge 네트워크에만 붙어 DB에는 닿지 않는다.
+name: wohol-web
+
+services:
+  web:
+    image: ${IMAGE:?IMAGE is required}
+    restart: unless-stopped
+    env_file: /opt/wohol/env/web.env
+    networks: [edge]
+    mem_limit: 384m
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.status<500?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+networks:
+  edge:
+    external: true
+    name: wohol-edge

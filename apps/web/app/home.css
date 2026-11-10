@@ -1,0 +1,850 @@
+.hero {
+  min-height: 270px;
+  padding: 42px max(50px, calc((100% - var(--content-max)) / 2)) 36px;
+  position: relative;
+  overflow: hidden;
+  background: #2d78ed;
+  color: #fff;
+}
+.hero:before {
+  content: '';
+  position: absolute;
+  width: 370px;
+  height: 370px;
+  border-radius: 50%;
+  background: #80b6ff;
+  opacity: 0.3;
+  right: -55px;
+  top: -145px;
+}
+.hero:after {
+  content: '';
+  position: absolute;
+  width: 235px;
+  height: 235px;
+  border-radius: 50%;
+  background: #195bce;
+  opacity: 0.35;
+  right: 180px;
+  bottom: -190px;
+}
+.hero-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 550px;
+}
+.eyebrow {
+  font-size: 13px;
+  font-weight: 750;
+  color: #c9e0ff;
+}
+.hero h1 {
+  font-size: clamp(34px, 5vw, 54px);
+  font-weight: 840;
+  letter-spacing: -0.065em;
+  margin: 14px 0 27px;
+  line-height: 1.18;
+}
+.hero-actions {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.primary,
+.hero-link {
+  border-radius: 100px;
+  padding: 12px 21px;
+  font-size: 13px;
+  font-weight: 800;
+}
+.primary {
+  background: #fff;
+  color: #1762d6;
+  box-shadow: 0 5px 15px rgba(10, 64, 145, 0.18);
+}
+.hero-link {
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.13);
+  color: #fff;
+}
+.hero-art {
+  position: absolute;
+  right: 87px;
+  top: 37px;
+  width: 215px;
+  height: 205px;
+  z-index: 1;
+  transform: rotate(8deg);
+  animation: floaty 4s ease-in-out infinite;
+}
+.passport {
+  position: absolute;
+  left: 23px;
+  top: 20px;
+  width: 135px;
+  height: 168px;
+  border-radius: 18px 23px 21px 18px;
+  background: #f8df8d;
+  box-shadow:
+    9px 12px 0 #1655b8,
+    14px 18px 20px rgba(7, 50, 132, 0.32);
+  transform: rotate(-9deg);
+  border: 5px solid #ffecb6;
+}
+.passport:before {
+  content: '';
+  position: absolute;
+  left: 16px;
+  top: 17px;
+  width: 90px;
+  height: 10px;
+  background: #f3c969;
+  border-radius: 20px;
+  opacity: 0.7;
+}
+.passport span {
+  position: absolute;
+  top: 46px;
+  left: 32px;
+  font-size: 12px;
+  font-weight: 900;
+  color: #9c7531;
+  letter-spacing: 0.1em;
+}
+.passport b {
+  position: absolute;
+  top: 73px;
+  left: 33px;
+  font-size: 43px;
+  letter-spacing: -0.2em;
+  color: #233b6c;
+  transform: rotate(9deg);
+}
+.stamp {
+  position: absolute;
+  right: 3px;
+  top: 0;
+  width: 75px;
+  height: 75px;
+  border: 6px solid #fff;
+  border-radius: 50%;
+  font-size: 26px;
+  display: grid;
+  place-items: center;
+  background: #a6d2ff;
+  transform: rotate(18deg);
+  box-shadow: 0 5px 15px rgba(7, 50, 132, 0.2);
+}
+.spark {
+  position: absolute;
+  right: 11px;
+  bottom: 0;
+  color: #fff798;
+  font-size: 35px;
+  transform: rotate(15deg);
+}
+.landing-main {
+  padding: 35px max(44px, calc((100% - var(--content-max)) / 2)) 52px;
+}
+/* 카드 공통: 흰 바탕 위 흰 카드 + 얇은 테두리·그림자로 입체감. 색은 핵심 숫자·누르는 곳에만 쓴다. */
+.metric,
+.today-item,
+.table-card {
+  background: #fff;
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+}
+.home-section {
+  margin-bottom: 40px;
+}
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e5e8eb;
+}
+.section-eyebrow {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #2368df;
+}
+.section-head h2 {
+  font-size: 21px;
+  letter-spacing: -0.045em;
+  margin: 0;
+  font-weight: 800;
+}
+.updated {
+  font-size: 12px;
+  color: #6b7684;
+  text-align: right;
+}
+.updated strong {
+  color: #191f28;
+}
+.stage-tabs {
+  display: flex;
+  gap: 7px;
+  background: #e9ecf0;
+  border-radius: 100px;
+  padding: 5px;
+  width: max-content;
+  margin: 0 0 20px;
+}
+.stage-tabs a {
+  border-radius: 100px;
+  padding: 9px 19px;
+  font-size: 13px;
+  font-weight: 750;
+  color: #6b7684;
+}
+.stage-tabs a.active {
+  background: #fff;
+  color: #2368df;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+.sort-tabs {
+  display: flex;
+  gap: 4px;
+  width: max-content;
+  max-width: calc(100% - 42px);
+  margin: 0 21px 12px;
+  padding: 4px;
+  border-radius: 100px;
+  background: #f2f4f6;
+}
+.sort-tabs button {
+  border: 0;
+  border-radius: 100px;
+  padding: 7px 14px;
+  background: transparent;
+  color: #6b7684;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+}
+.sort-tabs button.active {
+  background: #fff;
+  color: #2368df;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+.sort-tabs button:focus-visible {
+  outline: 2px solid #2368df;
+  outline-offset: 2px;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+.metric {
+  border-radius: 21px;
+  padding: 22px 24px;
+}
+.metric-label {
+  font-size: 13px;
+  font-weight: 750;
+  color: #6b7684;
+}
+.metric-value {
+  font-weight: 850;
+  letter-spacing: -0.07em;
+  font-size: 43px;
+  line-height: 1.1;
+  margin: 11px 0;
+  color: #2368df;
+}
+.metric-caption {
+  font-size: 12px;
+  color: #8b95a1;
+}
+.metric-average {
+  font-size: 12px;
+  color: #6b7684;
+  margin-top: 10px;
+}
+.today-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.today-item {
+  border-radius: 15px;
+  padding: 15px 17px;
+}
+.today-item h3 {
+  font-size: 15px;
+  margin: 0 0 8px;
+}
+.today-item p {
+  margin: 0;
+  font-size: 13px;
+  color: #6b7684;
+}
+.today-item ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.today-item li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 5px 0;
+  font-size: 13px;
+  color: #6b7684;
+}
+.today-item li strong {
+  color: #191f28;
+}
+.tables {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+.table-card {
+  border-radius: 22px;
+  overflow: hidden;
+}
+.table-top {
+  padding: 20px 21px 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.table-top h3 {
+  font-size: 18px;
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+.pill {
+  padding: 5px 9px;
+  border-radius: 99px;
+  background: #f2f4f6;
+  color: #4e5968;
+  font-size: 11px;
+  font-weight: 750;
+}
+.approved {
+  color: #1f5fc8;
+}
+.waiting {
+  color: #8b4f13;
+}
+.empty-row {
+  text-align: center;
+  color: #6b7684;
+  font-size: 14px;
+  padding: 16px 21px;
+  margin: 0;
+}
+.foot {
+  font-size: 13px;
+  color: #6b7684;
+  margin: 17px 2px 0;
+  line-height: 1.5;
+}
+.load-error {
+  color: #6b7684;
+}
+.table-card details summary {
+  list-style: none;
+  cursor: pointer;
+}
+.table-card details summary::-webkit-details-marker {
+  display: none;
+}
+.case-list {
+  background: #fff;
+  border-top: 1px solid #f2f4f6;
+  padding: 10px 20px;
+}
+.case {
+  font-size: 14px;
+  color: #6b7684;
+  padding: 12px 0;
+  border-bottom: 1px solid #f2f4f6;
+}
+.case-list p,
+.case-list button {
+  font-size: 14px;
+  color: #6b7684;
+}
+.case-list button {
+  border: 1px solid #e5e8eb;
+  background: #fff;
+  border-radius: 8px;
+  min-height: 44px;
+  padding: 10px 14px;
+  margin-top: 8px;
+  cursor: pointer;
+}
+.status-section {
+  padding: 6px 21px 18px;
+}
+.status-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 8px 0 10px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #191f28;
+}
+.count-badge {
+  font-size: 11px;
+  font-weight: 750;
+  border-radius: 99px;
+  padding: 3px 9px;
+}
+.approved-badge,
+.pending-badge {
+  color: #4e5968;
+  background: #f2f4f6;
+}
+/* 승인 소식 줄: 박스 없이 흰 바탕 + 얇은 구분선. 마우스를 올리거나 펼친 줄만 연한 회색으로 표시한다. */
+.news-card {
+  border: 0;
+  background: transparent;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: background-color 160ms ease;
+}
+.news-card + .news-card {
+  border-top: 1px solid #f2f4f6;
+}
+.news-card:hover,
+.news-card[open] {
+  background: #f8f9fa;
+}
+.news-card + .news-card:hover,
+.news-card + .news-card[open],
+.news-card:hover + .news-card,
+.news-card[open] + .news-card {
+  border-top-color: transparent;
+}
+.month-body > .news-card:last-child {
+  margin-bottom: 8px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .news-card {
+    transition: none;
+  }
+}
+.news-summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+}
+.news-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2470e7;
+  flex-shrink: 0;
+}
+.news-date {
+  font-size: 13px;
+  font-weight: 800;
+  color: #191f28;
+  flex: 1;
+}
+.news-count {
+  font-size: 12px;
+  font-weight: 750;
+}
+.news-count.approved {
+  color: #191f28;
+}
+.news-latest {
+  font-size: 13px;
+  color: #6b7684;
+}
+.more-button {
+  width: 100%;
+  border: 1px solid #e5e8eb;
+  background: #fff;
+  color: #2368df;
+  border-radius: 10px;
+  min-height: 44px;
+  padding: 11px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 2px;
+}
+.month-group + .month-group {
+  border-top: 1px solid #f2f4f6;
+}
+.month-summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 2px;
+  border-radius: 10px;
+}
+.month-summary:focus-visible {
+  outline: 2px solid #2470e7;
+  outline-offset: 2px;
+}
+.month-chevron {
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid #8a9ab5;
+  border-bottom: 2px solid #8a9ab5;
+  transform: rotate(-45deg);
+  transition: transform 160ms ease;
+  flex-shrink: 0;
+  margin: 0 4px 0 2px;
+}
+.month-group[open] > .month-summary .month-chevron {
+  transform: rotate(45deg);
+}
+.month-label {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 800;
+  color: #191f28;
+}
+.month-meta {
+  font-size: 12px;
+  font-weight: 700;
+  color: #6b7684;
+}
+.month-stepper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.month-stepper-label {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+.month-stepper-label strong {
+  font-size: 15px;
+  font-weight: 800;
+  color: #191f28;
+}
+.month-stepper-label span {
+  font-size: 12px;
+  font-weight: 700;
+  color: #6b7684;
+}
+.month-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border: 1px solid #e5e8eb;
+  background: #fff;
+  border-radius: 99px;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    transform 120ms ease;
+}
+.month-step:hover:not(:disabled) {
+  background: #f2f4f6;
+}
+.month-step:active:not(:disabled) {
+  transform: scale(0.94);
+}
+.month-step:focus-visible {
+  outline: 2px solid #2470e7;
+  outline-offset: 2px;
+}
+.month-step:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+.month-step-icon {
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid #2368df;
+  border-bottom: 2px solid #2368df;
+}
+.month-step-icon.prev {
+  transform: translateX(1px) rotate(135deg);
+}
+.month-step-icon.next {
+  transform: translateX(-1px) rotate(-45deg);
+}
+.month-body {
+  padding: 2px 0 12px;
+}
+.month-body .pending-chips + .more-button {
+  margin-top: 10px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .month-chevron,
+  .month-step {
+    transition: none;
+  }
+}
+.status-divider {
+  height: 1px;
+  background: #f2f4f6;
+  margin: 0 21px;
+}
+.pending-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.pending-chip-wrap {
+  flex: 0 0 auto;
+}
+.pending-chip-wrap[open] {
+  flex-basis: 100%;
+}
+.pending-chip-wrap .case-list {
+  border-radius: 12px;
+  border-top: none;
+  margin-top: 4px;
+}
+.pending-chip {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  color: #4e5968;
+  background: #f8f9fa;
+  border: 1px solid #eceef1;
+  border-radius: 99px;
+  padding: 6px 12px;
+}
+/* 세컨 비자 근무일 계산기 배너(승인 현황 위). 카드 공통 규칙과 같은 흰 카드 + 테두리·그림자 */
+.calc-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin: 0 0 28px;
+  padding: 20px 24px;
+  border-radius: 18px;
+  background: #fff;
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+  color: #191f28;
+}
+.calc-banner:hover {
+  box-shadow: 0 4px 16px rgba(25, 31, 40, 0.09);
+}
+.calc-banner:focus-visible {
+  outline: 2px solid #2470e7;
+  outline-offset: 2px;
+}
+.calc-banner-copy {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.calc-banner-copy strong {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+.calc-banner-copy > span:last-child {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #4e5968;
+}
+.calc-banner-cta {
+  flex: none;
+  padding: 12px 20px;
+  border-radius: 100px;
+  background: #2368df;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+}
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0) rotate(8deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(10deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-art {
+    animation: none;
+  }
+}
+@media (max-width: 700px) {
+  .hero {
+    padding: 34px 22px 195px;
+    min-height: 330px;
+  }
+  .hero-art {
+    transform: scale(0.7) rotate(8deg);
+    transform-origin: top right;
+    top: 260px;
+    right: 21px;
+    animation: none;
+  }
+  .landing-main {
+    padding: 27px 17px 36px;
+  }
+  .calc-banner {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 18px;
+  }
+  .calc-banner-cta {
+    text-align: center;
+  }
+  .section-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .updated {
+    text-align: left;
+  }
+  .metrics,
+  .tables,
+  .today-list {
+    grid-template-columns: 1fr;
+  }
+  .metric-value {
+    font-size: 39px;
+  }
+  .status-section {
+    padding: 6px 14px 16px;
+  }
+  .status-divider {
+    margin: 0 14px;
+  }
+  .news-summary {
+    flex-wrap: wrap;
+    padding: 11px 12px;
+  }
+  .news-date {
+    flex-basis: 100%;
+  }
+}
+
+/* 홈 맨 위 브리핑 띠. 소식 제목이 3.5초마다 위로 넘어간다(briefing-ticker.tsx).
+   색을 칠한 띠 대신 흰 바탕 + 얇은 구분선으로 두고, 파란색은 누르는 라벨에만 쓴다(DESIGN.md). */
+.briefing-ticker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 46px;
+  padding: 0 max(50px, calc((100% - var(--content-max)) / 2));
+  border-top: 1px solid #e5e8eb;
+  background: #fff;
+  color: #191f28;
+  font-size: 14px;
+}
+.briefing-ticker a {
+  color: inherit;
+  text-decoration: none;
+}
+.briefing-ticker a:focus-visible,
+.briefing-ticker-toggle:focus-visible {
+  outline: 3px solid #b9d5ff;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+.briefing-ticker-label {
+  flex: none;
+  color: #2368df !important;
+  font-size: 13px;
+  font-weight: 700;
+}
+.briefing-ticker-window {
+  flex: 1;
+  min-width: 0;
+  height: 46px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+.briefing-ticker-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.briefing-ticker-item:hover .briefing-ticker-title {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.briefing-ticker-item.is-animated {
+  animation: briefing-ticker-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.briefing-ticker-title {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.briefing-ticker-count {
+  flex: none;
+  color: #8b95a1;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.briefing-ticker-toggle {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border: 1px solid #d1d6db;
+  border-radius: 100px;
+  background: #fff;
+  color: #4e5968;
+  font-size: 10px;
+  cursor: pointer;
+}
+.briefing-ticker-toggle:hover {
+  background: #f8f9fa;
+}
+@keyframes briefing-ticker-in {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .briefing-ticker-item.is-animated {
+    animation: none;
+  }
+}
+@media (max-width: 700px) {
+  .briefing-ticker {
+    gap: 10px;
+    padding: 0 22px;
+    font-size: 13px;
+  }
+  .briefing-ticker-label {
+    font-size: 12px;
+  }
+  .briefing-ticker-count {
+    display: none;
+  }
+}

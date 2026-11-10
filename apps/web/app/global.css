@@ -1,0 +1,15 @@
+body {
+  margin: auto;
+  max-width: 960px;
+  padding: 24px;
+  color: #172b4d;
+  font-family: sans-serif;
+}
+
+body:has(.landing-shell) {
+  margin: 0;
+  max-width: none;
+  padding: 0;
+  /* 내용이 짧은 페이지에서도 푸터 아래가 페이지 바탕과 같은 색이 되게 한다. */
+  background: #fff;
+}

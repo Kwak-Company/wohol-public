@@ -1,0 +1,455 @@
+.form-hero {
+  padding: 48px max(56px, calc((100% - var(--content-max)) / 2)) 44px;
+  background: #2d78ed;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+.form-hero:before {
+  content: '';
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: #80b6ff;
+  opacity: 0.3;
+  right: -60px;
+  top: -140px;
+}
+.form-hero > * {
+  position: relative;
+}
+.form-hero h1 {
+  font-size: clamp(30px, 4.5vw, 46px);
+  font-weight: 840;
+  letter-spacing: -0.06em;
+  margin: 10px 0 0;
+  line-height: 1.2;
+}
+.form-main {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 40px;
+  align-items: start;
+  padding: 48px max(56px, calc((100% - var(--content-max)) / 2)) 64px;
+}
+.form-aside h2 {
+  margin: 0 0 14px;
+  font-size: 22px;
+  letter-spacing: -0.045em;
+}
+.form-aside p {
+  margin: 0 0 22px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #6b7684;
+}
+.form-aside ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.form-aside li {
+  padding: 15px 18px;
+  border: 1px solid #e5e8eb;
+  border-radius: 15px;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 650;
+  color: #6b7684;
+  line-height: 1.5;
+}
+.form-card {
+  padding: 34px 36px 36px;
+  border: 1px solid #e5e8eb;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: var(--card-shadow);
+}
+.form-card p {
+  margin: 0 0 16px;
+  font-size: 14px;
+  color: #6b7684;
+}
+.my-cases {
+  margin-bottom: 30px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid #e5e8eb;
+}
+.my-cases h2 {
+  margin: 0 0 16px;
+  font-size: 20px;
+  letter-spacing: -0.04em;
+}
+.my-cases ul {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.my-cases li {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid #e5e8eb;
+  border-radius: 15px;
+  background: #fff;
+  font-size: 14px;
+  color: #6b7684;
+}
+.my-cases li strong {
+  color: #191f28;
+}
+.my-case-summary,
+.my-case-actions,
+.my-case-confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+.my-case-actions button,
+.my-case-confirm button,
+.case-cancel {
+  min-height: 44px;
+  padding: 9px 15px;
+  border: 1px solid #d1d6db;
+  border-radius: 100px;
+  background: #fff;
+  color: #2368df;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.my-case-actions button:focus-visible,
+.my-case-confirm button:focus-visible,
+.case-cancel:focus-visible {
+  outline: 2px solid #2d78ed;
+  outline-offset: 2px;
+}
+.my-case-actions button:disabled,
+.my-case-confirm button:disabled,
+.case-cancel:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.my-case-confirm p {
+  flex-basis: 100%;
+  margin: 0;
+}
+.my-case-edit {
+  padding-top: 16px;
+  border-top: 1px solid #e5e8eb;
+}
+.new-case-title {
+  margin: 0 0 20px;
+  font-size: 20px;
+}
+.case-form {
+  display: grid;
+  gap: 20px;
+}
+.field-textarea {
+  width: 100%;
+  min-height: 140px;
+  padding: 14px 16px;
+  border: 1px solid #e5e8eb;
+  border-radius: 14px;
+  background: #fff;
+  color: #191f28;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.6;
+  resize: vertical;
+}
+.field-textarea:focus-visible {
+  outline: 2px solid #2d78ed;
+  outline-offset: 1px;
+}
+.field-textarea::placeholder {
+  color: #6b7684;
+  font-weight: 500;
+}
+.field-input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #e5e8eb;
+  border-radius: 14px;
+  background: #fff;
+  color: #191f28;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+}
+.field-input:focus-visible {
+  outline: 2px solid #2d78ed;
+  outline-offset: 1px;
+}
+.field-input::placeholder {
+  color: #6b7684;
+  font-weight: 500;
+}
+.field-input[aria-invalid='true'],
+.field-textarea[aria-invalid='true'] {
+  border-color: #d0453b;
+}
+.field-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 14px;
+  border: 1px solid #e5e8eb;
+  border-radius: 12px;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 650;
+  color: #191f28;
+  cursor: pointer;
+}
+.field-check input {
+  appearance: none;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  border: 2px solid #d1d6db;
+  border-radius: 7px;
+  background: #fff center / 14px no-repeat;
+  cursor: pointer;
+}
+.field-check input:checked {
+  border-color: #2d78ed;
+  background-color: #2d78ed;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4.5 10.5l3.5 3.5 7.5-8' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.field-check input:focus-visible {
+  outline: 2px solid #2d78ed;
+  outline-offset: 2px;
+}
+.submit,
+.kakao-login {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 100px;
+  padding: 16px 24px;
+  background: #2d78ed;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(10, 64, 145, 0.18);
+}
+.submit:hover,
+.kakao-login:hover {
+  background: #2368df;
+}
+.kakao-login {
+  background: #fee500;
+  color: #191919;
+  box-shadow: none;
+}
+.kakao-login:hover {
+  background: #f5dc00;
+}
+.form-message {
+  margin: 14px 0 0;
+  min-height: 1.4em;
+  font-size: 13px;
+  font-weight: 650;
+  color: #d0453b;
+}
+.choice-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 4px 0 16px;
+}
+.choice-btn {
+  border: 1px solid #e5e8eb;
+  border-radius: 100px;
+  padding: 14px 20px;
+  background: #fff;
+  color: #191f28;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.choice-btn:hover {
+  border-color: #2d78ed;
+  color: #2d78ed;
+}
+.choice-btn.active {
+  border-color: #2d78ed;
+  background: #eff4ff;
+  color: #2368df;
+}
+.choice-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.skip-link {
+  display: block;
+  width: 100%;
+  margin: 14px 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: center;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  color: #6b7684;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.skip-link:hover {
+  color: #2368df;
+}
+.inline-link {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: #2368df;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.field-hint {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: #6b7684;
+}
+.choice-row-3 {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+.account-residence .choice-row,
+.account-withdraw-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 12px;
+}
+.account-residence .choice-btn,
+.account-withdraw-link,
+.account-withdraw-actions .choice-btn {
+  width: fit-content;
+  min-height: 40px;
+  padding: 8px 16px;
+  text-align: center;
+  text-decoration: none;
+}
+.account-residence .account-save-btn {
+  border-color: #2d78ed;
+  background: #2d78ed;
+  color: #fff;
+}
+.account-residence .account-save-btn:hover:not(:disabled) {
+  background: #2368df;
+  color: #fff;
+}
+.doc-card .account-success {
+  margin: 8px 0 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: #2368df;
+}
+.account-withdraw-actions .account-danger-btn {
+  border-color: #ba3e3e;
+  background: #ba3e3e;
+  color: #fff;
+}
+.account-withdraw-actions .account-danger-btn:hover:not(:disabled) {
+  background: #9f3030;
+  color: #fff;
+}
+.doc-main {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 48px 24px 64px;
+}
+.doc-card {
+  padding: 34px 36px 36px;
+  border: 1px solid #e5e8eb;
+  border-radius: 22px;
+  background: #fff;
+  display: grid;
+  gap: 22px;
+  box-shadow: var(--card-shadow);
+}
+.doc-card section {
+  display: grid;
+  gap: 8px;
+}
+.doc-card h2 {
+  margin: 0;
+  font-size: 17px;
+  letter-spacing: -0.03em;
+}
+.doc-card p,
+.doc-card li {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #4e5968;
+}
+.doc-card ul {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 4px;
+}
+.doc-card table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.doc-card th,
+.doc-card td {
+  text-align: left;
+  padding: 8px 10px;
+  border: 1px solid #e5e8eb;
+  vertical-align: top;
+}
+.doc-card th {
+  background: #f2f4f6;
+  font-weight: 700;
+}
+@media (max-width: 700px) {
+  .doc-main {
+    padding: 28px 18px 48px;
+  }
+  .doc-card {
+    padding: 22px 18px 24px;
+  }
+}
+@media (max-width: 900px) {
+  .form-main {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 36px 32px 48px;
+  }
+  .form-hero {
+    padding: 38px 32px 34px;
+  }
+}
+@media (max-width: 700px) {
+  .form-hero {
+    padding: 28px 22px 26px;
+  }
+  .form-main {
+    padding: 24px 17px 36px;
+  }
+  .form-card {
+    padding: 22px 18px 24px;
+  }
+}

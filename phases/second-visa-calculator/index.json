@@ -1,0 +1,111 @@
+{
+  "project": "워홀닷컴",
+  "phase": "second-visa-calculator",
+  "steps": [
+    {
+      "step": 0,
+      "name": "calculator-rules-and-engine",
+      "status": "completed",
+      "verify": [
+        [
+          "pnpm",
+          "--filter",
+          "web",
+          "test:calculator"
+        ],
+        [
+          "pnpm",
+          "--filter",
+          "web",
+          "lint"
+        ],
+        [
+          "pnpm",
+          "--filter",
+          "web",
+          "build"
+        ]
+      ],
+      "started_at": "2026-12-06T11:44:34+09:00",
+      "completed_at": "2026-12-06T11:47:17+09:00",
+      "summary": "Step 0 (calculator-rules-and-engine) was already built and committed by the previous run in `abc4720`. That run failed only because the step runner couldn't launch `pnpm.cmd` on Windows, which `2432998` has since fixed. I checked the existi"
+    },
+    {
+      "step": 1,
+      "name": "calculator-page",
+      "status": "completed",
+      "verify": [
+        [
+          "pnpm",
+          "--filter",
+          "web",
+          "test:calculator"
+        ],
+        [
+          "pnpm",
+          "--filter",
+          "web",
+          "lint"
+        ],
+        [
+          "pnpm",
+          "--filter",
+          "web",
+          "build"
+        ]
+      ],
+      "started_at": "2026-12-06T11:47:18+09:00",
+      "completed_at": "2026-12-06T11:59:05+09:00",
+      "summary": "The `/second-visa-calculator` page is built and all four required commands pass. I didn't commit, and I didn't touch the phase index."
+    },
+    {
+      "step": 2,
+      "name": "calculator-record-api",
+      "status": "completed",
+      "verify": [
+        [
+          "pnpm",
+          "lint"
+        ],
+        [
+          "pnpm",
+          "build"
+        ],
+        [
+          "pnpm",
+          "--filter",
+          "api",
+          "test"
+        ]
+      ],
+      "started_at": "2026-12-06T12:59:36+09:00",
+      "completed_at": "2026-12-06T13:06:55+09:00",
+      "summary": "Step 2 (calculator-record-api) passes: lint, build, and the API tests against the test PostgreSQL all exit 0. I didn't commit and didn't touch the phase index."
+    },
+    {
+      "step": 3,
+      "name": "calculator-record-sync",
+      "status": "completed",
+      "verify": [
+        [
+          "pnpm",
+          "--filter",
+          "web",
+          "test:calculator"
+        ],
+        [
+          "pnpm",
+          "lint"
+        ],
+        [
+          "pnpm",
+          "build"
+        ]
+      ],
+      "started_at": "2026-12-06T13:06:57+09:00",
+      "completed_at": "2026-12-06T13:21:13+09:00",
+      "summary": "Step 3 (calculator-record-sync) is built and all three required commands pass: `pnpm --filter web test:calculator`, root `pnpm lint` and root `pnpm build` each exited 0. I tested save, restore, transfer and delete in a real browser against "
+    }
+  ],
+  "created_at": "2026-12-06T01:37:00+09:00"
+}

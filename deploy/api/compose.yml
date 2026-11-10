@@ -1,0 +1,34 @@
+# API. edge(프록시·웹과 통신)와 db(PostgreSQL) 두 네트워크에만 붙는다.
+name: wohol-api
+
+services:
+  api:
+    image: ${IMAGE:?IMAGE is required}
+    restart: unless-stopped
+    env_file: /opt/wohol/env/api.env
+    networks: [edge, db]
+    mem_limit: 384m
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://127.0.0.1:3001/api/v1/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+networks:
+  edge:
+    external: true
+    name: wohol-edge
+  db:
+    external: true
+    name: wohol-db

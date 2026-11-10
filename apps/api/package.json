@@ -1,0 +1,40 @@
+{
+  "name": "api",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "build": "prisma generate --config prisma7.config.ts && tsc -p tsconfig.json",
+    "lint": "eslint .",
+    "start": "node dist/main.js",
+    "test": "node --test dist/integration.test.js",
+    "test:unit": "node --test dist/response.test.js dist/status-protection.test.js",
+    "migrate": "node scripts/migrate.cjs",
+    "prisma:validate": "prisma validate --config prisma7.config.ts",
+    "import:txt": "node dist/import-cli.js",
+    "admin:key": "node dist/admin-key-cli.js",
+    "admin:rollback": "node dist/txt-rollback-cli.js"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.0.0",
+    "@nestjs/core": "^11.0.0",
+    "@nestjs/platform-express": "^11.0.0",
+    "@prisma/adapter-pg": "7.10.0",
+    "@prisma/client": "7.10.0",
+    "@whol/contracts": "workspace:*",
+    "cookie-parser": "^1.4.7",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.0",
+    "pg": "^8.13.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1"
+  },
+  "devDependencies": {
+    "@types/cookie-parser": "^1.4.8",
+    "@types/express": "^5.0.0",
+    "@types/jsonwebtoken": "^9.0.8",
+    "@types/node": "^24.0.0",
+    "@types/pg": "^8.11.0",
+    "prisma": "7.10.0",
+    "typescript": "^5.9.0"
+  }
+}

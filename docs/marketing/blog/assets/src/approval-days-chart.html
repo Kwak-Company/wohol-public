@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable.css">
+<style>
+html,body{margin:0;width:1200px;height:760px;background:#fff;font-family:'Pretendard Variable',sans-serif;color:#191f28}
+.wrap{padding:56px 64px 0}
+.label{font-size:15px;font-weight:800;letter-spacing:.08em;color:#2368df}
+h1{margin:10px 0 8px;font-size:38px;font-weight:800;letter-spacing:-.02em}
+.sub{font-size:19px;color:#4e5968;font-weight:550}
+svg text{font-family:'Pretendard Variable',sans-serif}
+.foot{position:absolute;left:64px;right:64px;bottom:26px;display:flex;justify-content:space-between;font-size:15px;color:#8b95a1}
+.foot b{color:#2368df;font-weight:800}
+</style></head><body><div class="wrap">
+<div class="label">FIRST VISA · 417</div>
+<h1>호주 워홀 퍼스트 비자, 승인까지 몇 주?</h1>
+<div class="sub">워홀닷컴 등록 승인 사례 342건 · 중간값 77일 · 2026년 12월 6일 기준</div>
+</div>
+<svg id="c" width="1200" height="520" style="position:absolute;top:190px;left:0"></svg>
+<div class="foot"><span>등록된 사례 기준이며 호주 정부 통계가 아닙니다.</span><b>wohol.co.kr</b></div>
+<script>
+const data=[[8,11],[9,23],[10,133],[11,121],[12,38],[13,8],[14,7],[15,0],[16,0],[17,1]];
+const svg=document.getElementById('c'),NS='http://www.w3.org/2000/svg';
+const el=(t,a,txt)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;svg.appendChild(e);return e};
+const L=96,R=1136,T=70,B=440,max=140,n=data.length,slot=(R-L)/n,bw=slot*0.62;
+const y=v=>B-(B-T)*v/max;
+for(const g of [0,50,100]){el('line',{x1:L,x2:R,y1:y(g),y2:y(g),stroke:g?'#f2f4f6':'#d1d6db','stroke-width':g?1:1.5});
+ if(g)el('text',{x:L-14,y:y(g)+5,'text-anchor':'end','font-size':15,fill:'#8b95a1'},g+'건');}
+data.forEach(([w,v],i)=>{
+ const x=L+slot*i+(slot-bw)/2, hot=w===10||w===11;
+ if(v>0){const h=B-y(v),r=Math.min(6,h);
+  el('path',{d:`M${x},${B} V${B-h+r} Q${x},${B-h} ${x+r},${B-h} H${x+bw-r} Q${x+bw},${B-h} ${x+bw},${B-h+r} V${B} Z`,fill:hot?'#2d78ed':'#a9c7f5'});
+  el('text',{x:x+bw/2,y:B-h-12,'text-anchor':'middle','font-size':hot?22:17,'font-weight':hot?800:650,fill:hot?'#191f28':'#4e5968'},v+'건');}
+ el('text',{x:x+bw/2,y:B+32,'text-anchor':'middle','font-size':18,'font-weight':hot?800:600,fill:hot?'#191f28':'#6b7684'},w+'주');
+});
+// bracket over 10-11주
+const x1=L+slot*2+(slot-bw)/2, x2=L+slot*3+(slot+bw)/2, by=y(133)-58;
+el('path',{d:`M${x1},${by+12} V${by} H${x2} V${by+12}`,fill:'none',stroke:'#2368df','stroke-width':2});
+el('text',{x:x2+18,y:by+6,'font-size':21,'font-weight':800,fill:'#2368df'},'10~11주 사이 254건 (74%)');
+el('text',{x:(L+R)/2,y:B+70,'text-anchor':'middle','font-size':16,fill:'#8b95a1'},'신청일부터 승인일까지 걸린 기간 (8주 = 56~62일)');
+</script></body></html>

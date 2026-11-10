@@ -1,0 +1,292 @@
+generator client {
+  provider        = "prisma-client"
+  output          = "../src/generated/prisma"
+  moduleFormat    = "cjs"
+  previewFeatures = ["partialIndexes"]
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// Legacy migration ledger retained while the existing SQL history is baselined.
+model SchemaMigration {
+  name       String   @id
+  applied_at DateTime @default(now()) @db.Timestamptz(6)
+
+  @@map("schema_migrations")
+}
+
+model User {
+  id                  String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gender              String?
+  lives_in_australia  Boolean?
+  is_admin            Boolean   @default(false)
+  nickname            String?   @db.VarChar(20)
+  nickname_changed_at DateTime? @db.Timestamptz(6)
+  birth_year          Int?
+  birth_month         Int?
+  birth_day           Int?
+  deleted_at          DateTime? @db.Timestamptz(6)
+  created_at          DateTime  @default(now()) @db.Timestamptz(6)
+  updated_at          DateTime  @default(now()) @db.Timestamptz(6)
+
+  oauth_accounts        UserOAuthAccount[]
+  refresh_tokens        AuthRefreshToken[]
+  visa_cases            VisaCase[]
+  feedback              UserFeedback[]
+  guide_comments        GuideComment[]     @relation("GuideCommentAuthor")
+  hidden_guide_comments GuideComment[]     @relation("GuideCommentHiddenBy")
+  admin_api_keys        AdminApiKey[]
+  calculator_record     SecondVisaCalculatorRecord?
+
+  @@unique([nickname], map: "users_nickname_active_key", where: raw("deleted_at IS NULL"))
+  @@map("users")
+}
+
+model AdminApiKey {
+  id           String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id      String    @db.Uuid
+  name         String
+  key_prefix   String
+  key_hash     Bytes     @unique
+  created_at   DateTime  @default(now()) @db.Timestamptz(6)
+  last_used_at DateTime? @db.Timestamptz(6)
+  revoked_at   DateTime? @db.Timestamptz(6)
+
+  user User @relation(fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "admin_api_keys_user_id_fkey")
+
+  confirmed_batches TxtImportBatch[]
+
+  @@index([user_id], map: "admin_api_keys_user_idx")
+  @@map("admin_api_keys")
+}
+
+model UserFeedback {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id    String   @db.Uuid
+  message    String
+  created_at DateTime @default(now()) @db.Timestamptz(6)
+
+  user User @relation(fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "user_feedback_user_id_fkey")
+
+  @@index([created_at], map: "user_feedback_created_idx")
+  @@map("user_feedback")
+}
+
+model UserOAuthAccount {
+  user_id          String   @db.Uuid
+  provider         String
+  provider_subject String
+  created_at       DateTime @default(now()) @db.Timestamptz(6)
+
+  user User @relation(fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "user_oauth_accounts_user_id_fkey")
+
+  @@id([provider, provider_subject])
+  @@unique([user_id, provider])
+  @@map("user_oauth_accounts")
+}
+
+model AuthRefreshToken {
+  id         String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id    String    @db.Uuid
+  family_id  String    @db.Uuid
+  token_hash Bytes     @unique
+  issued_at  DateTime  @default(now()) @db.Timestamptz(6)
+  expires_at DateTime  @db.Timestamptz(6)
+  used_at    DateTime? @db.Timestamptz(6)
+  revoked_at DateTime? @db.Timestamptz(6)
+  created_at DateTime  @default(now()) @db.Timestamptz(6)
+
+  user User @relation(fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "auth_refresh_tokens_user_id_fkey")
+
+  @@index([user_id, revoked_at], map: "auth_refresh_user_idx")
+  @@index([family_id], map: "auth_refresh_family_idx")
+  @@map("auth_refresh_tokens")
+}
+
+model VisaCase {
+  id                        String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  source                    String
+  owner_user_id             String?   @db.Uuid
+  visa_stage                Int
+  applied_on                DateTime  @db.Date
+  medical_work_planned      Boolean
+  status                    String
+  approved_on               DateTime? @db.Date
+  last_pending_confirmed_on DateTime? @db.Date
+  job_confirmed             Boolean?
+  job_start_on              DateTime? @db.Date
+  urgent_request            Boolean?
+  health_exam_done          Boolean?
+  additional_documents      Boolean?
+  gender                    String?
+  version                   Int       @default(1)
+  deleted_at                DateTime? @db.Timestamptz(6)
+  created_at                DateTime  @default(now()) @db.Timestamptz(6)
+  updated_at                DateTime  @default(now()) @db.Timestamptz(6)
+
+  owner             User?                @relation(fields: [owner_user_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "visa_cases_owner_user_id_fkey")
+  import_candidates TxtImportCandidate[]
+  events            VisaCaseEvent[]
+  txt_refs          TxtVisaCaseRef[]
+
+  @@unique([owner_user_id, visa_stage], map: "visa_member_stage_active_idx", where: raw("source = 'member' AND deleted_at IS NULL"))
+  @@index([source, id], map: "visa_cases_source_idx")
+  @@index([visa_stage, medical_work_planned, applied_on(sort: Desc)], map: "visa_status_idx", where: raw("deleted_at IS NULL"))
+  @@index([visa_stage, medical_work_planned, applied_on(sort: Desc), approved_on(sort: Desc)], map: "visa_approved_idx", where: raw("deleted_at IS NULL AND status = 'approved'"))
+  @@index([visa_stage, medical_work_planned, last_pending_confirmed_on, applied_on(sort: Desc)], map: "visa_pending_idx", where: raw("deleted_at IS NULL AND status = 'pending'"))
+  @@map("visa_cases")
+}
+
+model TxtImportBatch {
+  id                       String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  source_room_key          String
+  source_file_sha256       String    @db.Char(64)
+  normalized_file_sha256   String    @db.Char(64)
+  previous_batch_id        String?   @db.Uuid
+  processed_message_count  Int
+  canonical_prefix_sha256  String    @db.Char(64)
+  status                   String
+  new_count                Int       @default(0)
+  update_count             Int       @default(0)
+  hold_count               Int       @default(0)
+  created_at               DateTime  @default(now()) @db.Timestamptz(6)
+  updated_at               DateTime  @default(now()) @db.Timestamptz(6)
+  confirmed_at             DateTime? @db.Timestamptz(6)
+  checkpoint_message_at    String?   @db.Char(16)
+  checkpoint_minute_count  Int?
+  checkpoint_minute_sha256 String?   @db.Char(64)
+  since_message_at         String?   @db.Char(16)
+  confirmed_by_key_id      String?   @db.Uuid
+
+  confirmed_by_key AdminApiKey?         @relation(fields: [confirmed_by_key_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "txt_import_batches_confirmed_by_key_id_fkey")
+  previous_batch   TxtImportBatch?      @relation("BatchChain", fields: [previous_batch_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "txt_import_batches_previous_batch_id_fkey")
+  next_batches     TxtImportBatch[]     @relation("BatchChain")
+  candidates       TxtImportCandidate[]
+  events           VisaCaseEvent[]
+  txt_refs         TxtVisaCaseRef[]
+
+  @@unique([source_room_key, source_file_sha256, normalized_file_sha256])
+  @@index([source_room_key, confirmed_at], map: "txt_room_confirmed_idx")
+  @@index([confirmed_by_key_id], map: "txt_import_batches_key_idx")
+  @@map("txt_import_batches")
+}
+
+model TxtImportCandidate {
+  id                        String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  batch_id                  String    @db.Uuid
+  row_number                Int
+  row_id                    String
+  visa_stage                Int?
+  applied_on                DateTime? @db.Date
+  medical_work_planned      Boolean?
+  status                    String?
+  approved_on               DateTime? @db.Date
+  last_pending_confirmed_on DateTime? @db.Date
+  job_confirmed             Boolean?
+  job_start_on              DateTime? @db.Date
+  urgent_request            Boolean?
+  health_exam_done          Boolean?
+  additional_documents      Boolean?
+  gender                    String?
+  message_refs              String[]
+  evidence_note             String?
+  approval_date_basis       String?
+  decision                  String
+  target_case_id            String?   @db.Uuid
+  target_version            Int?
+  reason                    String?
+  created_at                DateTime  @default(now()) @db.Timestamptz(6)
+  updated_at                DateTime  @default(now()) @db.Timestamptz(6)
+
+  batch       TxtImportBatch   @relation(fields: [batch_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "txt_import_candidates_batch_id_fkey")
+  target_case VisaCase?        @relation(fields: [target_case_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "txt_import_candidates_target_case_id_fkey")
+  txt_refs    TxtVisaCaseRef[]
+
+  @@unique([batch_id, row_number])
+  @@unique([batch_id, row_id])
+  @@index([batch_id, decision], map: "txt_candidates_decision_idx")
+  @@index([target_case_id], map: "txt_candidates_target_idx")
+  @@map("txt_import_candidates")
+}
+
+model VisaCaseEvent {
+  id              String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  case_id         String   @db.Uuid
+  actor_kind      String
+  import_batch_id String?  @db.Uuid
+  before_snapshot Json?
+  after_snapshot  Json?
+  created_at      DateTime @default(now()) @db.Timestamptz(6)
+
+  visa_case    VisaCase        @relation(fields: [case_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "visa_case_events_case_id_fkey")
+  import_batch TxtImportBatch? @relation(fields: [import_batch_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "visa_case_events_import_batch_id_fkey")
+
+  @@index([case_id, created_at], map: "visa_events_case_idx")
+  @@map("visa_case_events")
+}
+
+model TxtVisaCaseRef {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  case_id      String   @db.Uuid
+  batch_id     String   @db.Uuid
+  candidate_id String   @db.Uuid
+  message_ref  String
+  fingerprint  String   @db.Char(64)
+  created_at   DateTime @default(now()) @db.Timestamptz(6)
+
+  visa_case VisaCase           @relation(fields: [case_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "txt_visa_case_refs_case_id_fkey")
+  batch     TxtImportBatch     @relation(fields: [batch_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "txt_visa_case_refs_batch_id_fkey")
+  candidate TxtImportCandidate @relation(fields: [candidate_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "txt_visa_case_refs_candidate_id_fkey")
+
+  @@unique([batch_id, candidate_id, message_ref])
+  @@index([message_ref], map: "txt_refs_message_idx")
+  @@index([fingerprint], map: "txt_refs_fingerprint_idx")
+  @@map("txt_visa_case_refs")
+}
+
+/// 가이드 글별·한국 날짜별·방문자별 조회 1건(ADR-015). visitor_key는 무작위 쿠키 값의 SHA-256이다.
+model GuideViewDaily {
+  guide_slug  String   @db.VarChar(80)
+  view_on     DateTime @db.Date
+  visitor_key Bytes
+
+  @@id([guide_slug, view_on, visitor_key])
+  @@map("guide_view_daily")
+}
+
+/// 가이드 회원 댓글(ADR-015). 회원 삭제는 deleted_at, 운영자 숨김은 hidden_at/hidden_by.
+model GuideComment {
+  id         String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  guide_slug String    @db.VarChar(80)
+  user_id    String    @db.Uuid
+  body       String
+  created_at DateTime  @default(now()) @db.Timestamptz(6)
+  deleted_at DateTime? @db.Timestamptz(6)
+  hidden_at  DateTime? @db.Timestamptz(6)
+  hidden_by  String?   @db.Uuid
+
+  user        User  @relation("GuideCommentAuthor", fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "guide_comments_user_id_fkey")
+  hidden_user User? @relation("GuideCommentHiddenBy", fields: [hidden_by], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "guide_comments_hidden_by_fkey")
+
+  @@index([guide_slug, created_at], map: "guide_comments_slug_created_idx", where: raw("deleted_at IS NULL"))
+  @@index([created_at], map: "guide_comments_created_idx")
+  @@map("guide_comments")
+}
+
+/// 세컨 비자 근무일 계산기 회원 기록(PRD-second-visa-calculator F5). 회원당 1행, 입력값만 저장한다.
+/// input은 {target, visaExpiry, periods}이며 형식은 format_version이 정한다. version은 덮어쓰기 충돌 확인용이다.
+/// input 크기 CHECK는 마이그레이션 SQL에 있다.
+model SecondVisaCalculatorRecord {
+  user_id        String   @id @db.Uuid
+  format_version Int
+  input          Json
+  version        Int      @default(1)
+  created_at     DateTime @default(now()) @db.Timestamptz(6)
+  updated_at     DateTime @default(now()) @db.Timestamptz(6)
+
+  user User @relation(fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "second_visa_calculator_records_user_id_fkey")
+
+  @@map("second_visa_calculator_records")
+}

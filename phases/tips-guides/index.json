@@ -1,0 +1,12 @@
+{
+  "project": "워홀닷컴",
+  "phase": "tips-guides",
+  "steps": [
+    { "step": 0, "name": "guide-pages-and-sources", "status": "completed", "verify": [["pnpm", "--filter", "web", "lint"], ["pnpm", "--filter", "web", "build"]] },
+    { "step": 1, "name": "guide-second-visa-changes", "status": "completed", "verify": [["pnpm", "--filter", "web", "check:guides"], ["pnpm", "--filter", "web", "build"]] },
+    { "step": 2, "name": "guide-sharehouse-checklist", "status": "completed", "verify": [["pnpm", "--filter", "web", "check:guides"], ["pnpm", "--filter", "web", "build"]] },
+    { "step": 3, "name": "guide-view-counts", "status": "completed", "verify": [["pnpm", "lint"], ["pnpm", "build"], ["pnpm", "--filter", "api", "test"]] },
+    { "step": 4, "name": "guide-comments", "status": "completed", "verify": [["pnpm", "lint"], ["pnpm", "build"], ["pnpm", "--filter", "api", "test"]] },
+    { "step": 5, "name": "guide-community-topics", "status": "completed", "verify": [["pnpm", "--filter", "web", "check:guides"], ["pnpm", "--filter", "web", "build"]] }
+  ]
+}

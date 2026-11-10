@@ -1,0 +1,7 @@
+# 서버(Linux)에서 실행되는 파일은 Windows 체크아웃에서도 LF를 유지한다.
+*.sh text eol=lf
+deploy/** text eol=lf
+**/Dockerfile text eol=lf
+.dockerignore text eol=lf
+*.tf text eol=lf
+*.tftpl text eol=lf

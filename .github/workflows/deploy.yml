@@ -1,0 +1,176 @@
+name: Deploy
+
+# main 에 반영된 변경 중 영향받는 서비스만 배포한다(ADR-006). 웹·API는 서로 기다리지 않고 병렬로 진행한다.
+# 인프라(Terraform) 적용은 이 워크플로의 범위가 아니다(ADR-008).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      service:
+        description: '수동으로 재배포할 서비스'
+        type: choice
+        options: [api, web, proxy]
+        required: true
+
+permissions:
+  contents: read
+  id-token: write
+
+env:
+  AWS_REGION: ap-northeast-2
+  DEPLOY_ROLE_ARN: arn:aws:iam::267307198568:role/wohol-github-deploy
+  INSTANCE_ID: i-05bde0fe9f7ef375f
+  BUNDLE_BUCKET: wohol-db-backups
+  PUBLIC_URL: https://wohol.co.kr
+
+jobs:
+  changes:
+    runs-on: ubuntu-24.04-arm
+    outputs:
+      services: ${{ steps.pick.outputs.services }}
+      proxy: ${{ steps.pick.outputs.proxy }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - id: detect
+        if: github.event_name == 'push'
+        run: bash .github/scripts/detect-changes.sh "${{ github.event.before }}" "${{ github.sha }}"
+      - id: pick
+        # 값은 환경 변수로 받는다. 쉘 문자열에 ${{ }} 를 직접 넣으면 JSON의 따옴표가 깨진다.
+        env:
+          EVENT: ${{ github.event_name }}
+          INPUT_SERVICE: ${{ inputs.service }}
+          DETECT_SERVICES: ${{ steps.detect.outputs.services }}
+          DETECT_PROXY: ${{ steps.detect.outputs.proxy }}
+        run: |
+          if [[ "$EVENT" == "workflow_dispatch" ]]; then
+            if [[ "$INPUT_SERVICE" == "proxy" ]]; then
+              printf 'services=[]\nproxy=true\n' >>"$GITHUB_OUTPUT"
+            else
+              printf 'services=["%s"]\nproxy=false\n' "$INPUT_SERVICE" >>"$GITHUB_OUTPUT"
+            fi
+          else
+            printf 'services=%s\nproxy=%s\n' "$DETECT_SERVICES" "$DETECT_PROXY" >>"$GITHUB_OUTPUT"
+          fi
+          cat "$GITHUB_OUTPUT"
+
+  app:
+    needs: changes
+    if: needs.changes.outputs.services != '[]'
+    runs-on: ubuntu-24.04-arm
+    strategy:
+      fail-fast: false
+      matrix:
+        service: ${{ fromJSON(needs.changes.outputs.services) }}
+    # 같은 서비스의 중복 배포만 직렬화한다.
+    concurrency:
+      group: deploy-${{ matrix.service }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ env.DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: image tag
+        id: image
+        run: |
+          image="${{ steps.ecr.outputs.registry }}/wohol/${{ matrix.service }}:${GITHUB_SHA}"
+          echo "uri=$image" >>"$GITHUB_OUTPUT"
+          # 태그는 덮어쓸 수 없으므로 같은 커밋을 재실행하면 기존 이미지를 재사용한다.
+          if aws ecr describe-images --repository-name "wohol/${{ matrix.service }}" \
+            --image-ids "imageTag=${GITHUB_SHA}" >/dev/null 2>&1; then
+            echo "exists=true" >>"$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >>"$GITHUB_OUTPUT"
+          fi
+
+      - if: steps.image.outputs.exists != 'true'
+        uses: docker/setup-buildx-action@v4
+
+      - if: steps.image.outputs.exists != 'true'
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: apps/${{ matrix.service }}/Dockerfile
+          platforms: linux/arm64
+          push: true
+          provenance: false
+          tags: ${{ steps.image.outputs.uri }}
+          cache-from: type=gha,scope=${{ matrix.service }}
+          cache-to: type=gha,scope=${{ matrix.service }},mode=max
+          # NEXT_PUBLIC_GA_MEASUREMENT_ID는 브라우저에 노출되는 공개 값이라 SSM이 아닌 저장소 변수로 둔다.
+          build-args: |
+            NEXT_PUBLIC_GA_MEASUREMENT_ID=${{ vars.NEXT_PUBLIC_GA_MEASUREMENT_ID }}
+
+      - name: upload deploy bundle
+        run: |
+          tar czf bundle.tgz deploy
+          aws s3 cp bundle.tgz "s3://${BUNDLE_BUCKET}/deploy/${GITHUB_SHA}-${{ matrix.service }}.tgz" --only-show-errors
+
+      - name: deploy on server
+        env:
+          SERVICE: ${{ matrix.service }}
+          IMAGE: ${{ steps.image.outputs.uri }}
+        run: |
+          cat >remote.sh <<EOF
+          set -euo pipefail
+          REL=/opt/wohol/releases/${GITHUB_SHA}-${SERVICE}
+          rm -rf "\$REL"; mkdir -p "\$REL"
+          aws s3 cp "s3://${BUNDLE_BUCKET}/deploy/${GITHUB_SHA}-${SERVICE}.tgz" - --region ${AWS_REGION} | tar xz -C "\$REL" --strip-components=1
+          chmod +x "\$REL"/scripts/*.sh
+          bash "\$REL/scripts/deploy.sh" "${SERVICE}" "${IMAGE}"
+          ls -1dt /opt/wohol/releases/*/ | tail -n +7 | xargs -r rm -rf
+          EOF
+          bash .github/scripts/ssm-run.sh "$INSTANCE_ID" remote.sh "deploy ${SERVICE} ${GITHUB_SHA::12}" 900
+
+      - name: smoke test
+        run: |
+          if [[ "${{ matrix.service }}" == "api" ]]; then
+            curl -fsS --retry 5 --retry-delay 5 --retry-all-errors "${PUBLIC_URL}/api/v1/health"
+          else
+            curl -fsS --retry 5 --retry-delay 5 --retry-all-errors -o /dev/null "${PUBLIC_URL}/"
+          fi
+
+  proxy:
+    needs: changes
+    if: needs.changes.outputs.proxy == 'true'
+    runs-on: ubuntu-24.04-arm
+    concurrency:
+      group: deploy-proxy
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ env.DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: upload deploy bundle
+        run: |
+          tar czf bundle.tgz deploy
+          aws s3 cp bundle.tgz "s3://${BUNDLE_BUCKET}/deploy/${GITHUB_SHA}-proxy.tgz" --only-show-errors
+
+      - name: deploy on server
+        run: |
+          cat >remote.sh <<EOF
+          set -euo pipefail
+          REL=/opt/wohol/releases/${GITHUB_SHA}-proxy
+          rm -rf "\$REL"; mkdir -p "\$REL"
+          aws s3 cp "s3://${BUNDLE_BUCKET}/deploy/${GITHUB_SHA}-proxy.tgz" - --region ${AWS_REGION} | tar xz -C "\$REL" --strip-components=1
+          chmod +x "\$REL"/scripts/*.sh
+          bash "\$REL/scripts/deploy.sh" proxy
+          ls -1dt /opt/wohol/releases/*/ | tail -n +7 | xargs -r rm -rf
+          EOF
+          bash .github/scripts/ssm-run.sh "$INSTANCE_ID" remote.sh "deploy proxy ${GITHUB_SHA::12}" 300
+
+      - name: smoke test
+        run: curl -fsS --retry 5 --retry-delay 5 --retry-all-errors -o /dev/null "${PUBLIC_URL}/"

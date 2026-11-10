@@ -1,0 +1,48 @@
+#!/bin/bash
+# 최초 부팅 1회 실행. 비밀 값은 넣지 않는다. 결과는 /var/log/wohol-bootstrap.log 에 남는다.
+set -euxo pipefail
+exec > >(tee /var/log/wohol-bootstrap.log) 2>&1
+
+# 스왑 2GB: 배포 시 새·옛 컨테이너가 겹치는 메모리 피크를 흡수한다.
+if [ ! -f /swapfile ]; then
+  fallocate -l 2G /swapfile
+  chmod 600 /swapfile
+  mkswap /swapfile
+  echo '/swapfile none swap sw 0 0' >> /etc/fstab
+fi
+swapon -a || true
+echo 'vm.swappiness=10' > /etc/sysctl.d/99-wohol.conf
+sysctl --system
+
+# Docker와 Compose 플러그인. 컨테이너 로그는 디스크가 차지 않도록 회전한다.
+dnf install -y docker
+mkdir -p /etc/docker
+cat > /etc/docker/daemon.json <<'JSON'
+{"log-driver":"json-file","log-opts":{"max-size":"10m","max-file":"3"}}
+JSON
+systemctl enable --now docker
+
+mkdir -p /usr/local/lib/docker/cli-plugins
+curl -fsSL "https://github.com/docker/compose/releases/download/${compose_version}/docker-compose-linux-aarch64" \
+  -o /usr/local/lib/docker/cli-plugins/docker-compose
+chmod +x /usr/local/lib/docker/cli-plugins/docker-compose
+
+# PostgreSQL 데이터 볼륨. 볼륨이 붙을 때까지 기다린 뒤, 비어 있을 때만 포맷한다.
+DEV=/dev/disk/by-id/nvme-Amazon_Elastic_Block_Store_${data_volume_slug}
+for i in $(seq 1 90); do
+  [ -e "$DEV" ] && break
+  sleep 5
+done
+[ -e "$DEV" ]
+
+if ! blkid "$DEV" >/dev/null 2>&1; then
+  mkfs.xfs -L wohol-data "$DEV"
+fi
+mkdir -p /var/lib/wohol/data
+grep -q 'LABEL=wohol-data' /etc/fstab || \
+  echo 'LABEL=wohol-data /var/lib/wohol/data xfs defaults,nofail 0 2' >> /etc/fstab
+mount -a
+
+# 앱 배치 경로. Compose 파일과 환경 파일은 배포 단계에서 채운다.
+mkdir -p /opt/wohol
+chmod 750 /opt/wohol
