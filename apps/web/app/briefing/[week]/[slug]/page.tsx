@@ -5,6 +5,7 @@ import {
   articlePath,
   loadBriefings,
   orderedItems,
+  readingMinutes,
   renderBriefingArticle,
 } from '../../../../lib/briefings';
 import { formatDate } from '../../../../lib/content-common';
@@ -64,28 +65,43 @@ export default async function BriefingArticle({ params }: { params: Params }) {
   return (
     <SiteShell>
       <BriefingArticleViewTracker week={week} slug={item.slug} tier={item.tier} />
-      <header className="form-hero guide-hero briefing-hero">
-        <Link href={`/briefing/${week}`} className="eyebrow guide-back">
-          호주 뉴스 · {briefing.title}
-        </Link>
-        <h1>{item.title}</h1>
-        <p className="guide-hero-lead">{item.summary}</p>
-        <p className="guide-hero-meta">
-          <span>{formatDate(briefing.publishedOn)} 기준</span>
-        </p>
-      </header>
-      <main className="guide-detail-main">
-        <article className="doc-card guide-article briefing-article">
-          <div className="guide-body" dangerouslySetInnerHTML={{ __html: html }} />
+      <main className="guide-detail-main news-main">
+        <nav className="news-back" aria-label="이 기사가 실린 회">
+          <Link href={`/briefing/${week}`}>‹ {briefing.title}</Link>
+        </nav>
+
+        {/* 뉴스앱형 기사 카드(2026-12-07 운영자 결정, C안): 분류·날짜 → 제목 → 핵심 요약 → 본문 → 원문 */}
+        <article className="news-card">
+          <p className="news-meta">
+            <span className="news-chip">{item.category}</span>
+            <time dateTime={briefing.publishedOn}>{briefing.publishedOn.replaceAll('-', '.')}</time>
+            <span aria-hidden="true">·</span>
+            <span>{readingMinutes(item.article)}분 읽기</span>
+          </p>
+          <h1 className="news-title">{item.title}</h1>
+
+          <section className="news-keypoints" aria-labelledby="news-keypoints-title">
+            <h2 id="news-keypoints-title">핵심 요약</h2>
+            <ul>
+              {item.keyPoints.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+          </section>
+
+          <div className="guide-body news-body" dangerouslySetInnerHTML={{ __html: html }} />
 
           {item.related && (
-            <BriefingRelatedLink week={week} href={item.related.href} className="briefing-related">
-              {item.related.label} ›
+            <BriefingRelatedLink week={week} href={item.related.href} className="news-related">
+              <span>{item.related.label}</span>
+              <span className="news-related-arrow" aria-hidden="true">
+                →
+              </span>
             </BriefingRelatedLink>
           )}
 
-          <section className="guide-sources" aria-labelledby="briefing-article-sources">
-            <h2 id="briefing-article-sources">이 기사의 원문</h2>
+          <section className="news-sources" aria-labelledby="news-sources-title">
+            <h2 id="news-sources-title">원문</h2>
             <ul>
               {item.sources.map((source) => (
                 <li key={source.url}>
@@ -101,7 +117,7 @@ export default async function BriefingArticle({ params }: { params: Params }) {
                 </li>
               ))}
             </ul>
-            <p className="guide-disclaimer">
+            <p>
               {formatDate(briefing.publishedOn)} 기준으로 정리한 내용이에요. 법률·세무 자문이 아니니
               최신 내용은 원문에서 확인하세요.
             </p>
@@ -109,8 +125,8 @@ export default async function BriefingArticle({ params }: { params: Params }) {
         </article>
 
         {others.length > 0 && (
-          <section className="briefing-past" aria-labelledby="briefing-article-others">
-            <h2 id="briefing-article-others">이번 주 다른 뉴스</h2>
+          <section className="briefing-past news-others" aria-labelledby="news-others-title">
+            <h2 id="news-others-title">이번 주 다른 뉴스</h2>
             <ul className="guide-rows">
               {others.map((entry) => (
                 <li key={entry.slug}>
@@ -120,6 +136,7 @@ export default async function BriefingArticle({ params }: { params: Params }) {
                       <span className="guide-row-desc">{entry.summary}</span>
                     </span>
                     <span className="guide-row-meta">
+                      <span>{entry.category}</span>
                       <span className="guide-row-arrow" aria-hidden="true">
                         ›
                       </span>

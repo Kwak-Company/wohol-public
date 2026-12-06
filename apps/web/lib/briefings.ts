@@ -24,6 +24,10 @@ export type BriefingTier = keyof typeof BRIEFING_TIERS;
 
 export type BriefingLink = { href: string; label: string };
 
+/** 기사 머리의 분류 칩. 등급(tier)과 별개로 내용의 주제를 나타낸다. */
+export const ARTICLE_CATEGORIES = ['비자', '경제', '생활', '안전', '사회'] as const;
+export type ArticleCategory = (typeof ARTICLE_CATEGORIES)[number];
+
 /** 기사 본문 최소 글자 수. 한 줄 요약만 있는 기사를 막는다. */
 export const ARTICLE_MIN_LENGTH = 300;
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -35,6 +39,10 @@ export type BriefingItem = {
   title: string;
   /** 목록 한 줄 요약이자 기사 첫머리·검색 설명. */
   summary: string;
+  /** 기사 머리의 분류 칩. */
+  category: ArticleCategory;
+  /** 기사 맨 위 "핵심 요약" 2~4줄. */
+  keyPoints: string[];
   /** 한국어로 풀어 쓴 기사 본문(Markdown). */
   article: string;
   sources: ContentSource[];
@@ -84,6 +92,18 @@ function parseItems(value: unknown, errors: string[]): BriefingItem[] {
     }
     if (!isText(item.title)) errors.push(`${label}.title이 없다`);
     if (!isText(item.summary)) errors.push(`${label}.summary가 없다`);
+    if (!ARTICLE_CATEGORIES.includes(item.category as ArticleCategory)) {
+      errors.push(`${label}.category는 ${ARTICLE_CATEGORIES.join(', ')} 중 하나다`);
+    }
+    const keyPoints = item.keyPoints;
+    if (
+      !Array.isArray(keyPoints) ||
+      keyPoints.length < 2 ||
+      keyPoints.length > 4 ||
+      !keyPoints.every((point) => isText(point))
+    ) {
+      errors.push(`${label}.keyPoints(핵심 요약)는 2~4줄 글 목록이다`);
+    }
     if (!isText(item.article) || item.article.trim().length < ARTICLE_MIN_LENGTH) {
       errors.push(`${label}.article(기사 본문)이 ${ARTICLE_MIN_LENGTH}자 이상 있어야 한다`);
     }
@@ -105,6 +125,8 @@ function parseItems(value: unknown, errors: string[]): BriefingItem[] {
         slug: item.slug as string,
         title: item.title as string,
         summary: item.summary as string,
+        category: item.category as ArticleCategory,
+        keyPoints: item.keyPoints as string[],
         article: (item.article as string).trim(),
         sources,
         related,
@@ -248,6 +270,11 @@ export function briefingHeadlines(briefing: Briefing): BriefingHeadline[] {
 }
 
 const markdown = createMarkdown();
+
+/** 읽는 데 걸리는 분(한국어 1분 500자 기준, 최소 1분). */
+export function readingMinutes(article: string): number {
+  return Math.max(1, Math.round(article.replace(/\s+/g, '').length / 500));
+}
 
 /** 기사 본문을 HTML로 바꾼다. 저장소에 커밋된 파일이다. 사용자 입력이 아니다. */
 export function renderBriefingArticle(article: string): string {

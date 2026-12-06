@@ -18,22 +18,166 @@
   min-width: 0;
 }
 
-/* 기사 페이지: 가이드 글(guide-article·guide-body·guide-sources)과 같은 틀에 관련 화면 버튼을 더한다. */
-.briefing-related {
-  display: inline-block;
-  margin-top: 8px;
-  padding: 8px 15px;
-  border-radius: 999px;
-  border: 1px solid #d1d6db;
-  background: #fff;
+/* 기사 페이지(C안 뉴스앱형): 가운데 좁은 기사 카드 한 장. 바탕·카드·글자 값은 DESIGN.md를 따른다. */
+.news-main {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+}
+.news-back,
+.news-card,
+.news-others {
+  width: 100%;
+  max-width: 760px;
+}
+.news-back a {
+  font-size: 14px;
+  font-weight: 600;
+  color: #6b7684;
+}
+.news-back a:hover,
+.news-back a:focus-visible {
   color: #2368df;
+}
+.news-card {
+  padding: 40px 48px 36px;
+  border: 1px solid var(--card-border);
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: var(--card-shadow);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.news-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: #6b7684;
+  font-variant-numeric: tabular-nums;
+}
+.news-chip {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #f2f4f6;
+  color: #4e5968;
+  font-size: 12px;
+  font-weight: 600;
+}
+.news-title {
+  margin: 0 0 24px;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.32;
+  letter-spacing: -0.045em;
+  color: #191f28;
+}
+.news-keypoints {
+  margin: 0 0 28px;
+  padding: 18px 22px;
+  border-radius: 14px;
+  background: #f8f9fa;
+}
+.news-keypoints h2 {
+  margin: 0 0 8px;
   font-size: 13px;
   font-weight: 700;
+  color: #4e5968;
 }
-.briefing-related:hover,
-.briefing-related:focus-visible {
-  border-color: #2d78ed;
-  background: #ecf4ff;
+.news-keypoints ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 18px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.6;
+  color: #191f28;
+}
+.news-body {
+  gap: 8px;
+}
+.news-body p,
+.news-body li {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.85;
+}
+/* 소제목 문단은 위만 띄우고 바로 아래 문단과 붙인다. */
+.news-body p:has(> strong:only-child) {
+  margin-top: 16px;
+}
+/* 본문의 "**소제목**" 한 줄 문단은 소제목처럼 보인다. */
+.news-body p > strong:only-child {
+  display: block;
+  font-size: 17px;
+  font-weight: 700;
+  color: #191f28;
+}
+.news-related {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 28px;
+  padding: 15px 18px;
+  border: 1px solid #e5e8eb;
+  border-radius: 14px;
+  background: #fff;
+  color: #191f28;
+  font-size: 15px;
+  font-weight: 600;
+}
+.news-related:hover,
+.news-related:focus-visible {
+  background: #f8f9fa;
+}
+.news-related-arrow {
+  color: #2368df;
+}
+.news-sources {
+  display: grid;
+  gap: 10px;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid #e5e8eb;
+}
+.news-sources h2 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: #6b7684;
+}
+.news-sources ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.news-sources li {
+  display: grid;
+  gap: 2px;
+}
+.news-sources a {
+  font-size: 13px;
+  color: #2368df;
+  text-decoration: underline;
+  text-decoration-color: rgba(35, 104, 223, 0.35);
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
+}
+.news-sources li span,
+.news-sources p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #8b95a1;
+}
+.news-others {
+  margin-top: 32px;
 }
 
 /* 다가오는 일정: 같은 한 줄 행, 날짜는 오른쪽. */
@@ -78,6 +222,22 @@
 }
 
 @media (max-width: 700px) {
+  .news-card {
+    padding: 26px 20px 24px;
+  }
+  .news-title {
+    font-size: 23px;
+  }
+  .news-keypoints {
+    padding: 15px 16px;
+  }
+  .news-keypoints ul {
+    font-size: 14px;
+  }
+  .news-body p,
+  .news-body li {
+    font-size: 15px;
+  }
   .briefing-note {
     font-size: 14px;
   }

@@ -47,12 +47,14 @@ description: Use when writing and publishing the next weekly "호주 뉴스" iss
 
 ## 4. 파일 쓰기
 
-직전 회 파일과 같은 frontmatter 구조를 쓴다: `title`, `publishedOn`, `summary`, `items[]`(`tier`, `slug`, `title`, `summary`, `article`, `sources[]`의 `title`·`url`·`pageUpdatedOn`(있으면)·`checkedOn`·`note`(선택), `related`(선택: `href`, `label`)), `upcoming[]`(`date`, `label`, `href` 선택).
+직전 회 파일과 같은 frontmatter 구조를 쓴다: `title`, `publishedOn`, `summary`, `items[]`(`tier`, `slug`, `category`, `title`, `summary`, `keyPoints`, `article`, `sources[]`의 `title`·`url`·`pageUpdatedOn`(있으면)·`checkedOn`·`note`(선택), `related`(선택: `href`, `label`)), `upcoming[]`(`date`, `label`, `href` 선택).
 
 - `title`: `<월> <N>째 주 호주 뉴스` (예: `12월 둘째 주 호주 뉴스`).
 - `summary`: 이번 회 핵심을 쉼표로 이은 한 줄.
 - 항목 순서는 `must` → `life` → `big`. 항목 `title`은 한 줄로 끝나는 길이, `summary`는 1~3문장 해요체(목록 한 줄 요약이자 기사 첫머리·검색 설명).
 - `slug`: 기사 주소 `/briefing/<회차 날짜>/<slug>`의 끝. 소문자 영어·숫자·하이픈으로 내용을 나타낸다(예: `rba-rate-decision-december`). 회 안에서 겹치지 않는다.
+- `category`: 기사 머리의 분류 칩. `비자`, `경제`, `생활`, `안전`, `사회` 중 하나(금리·물가·세금은 `경제`, 경보·사고는 `안전`, 선거·제도는 `사회`).
+- `keyPoints`: 기사 맨 위 "핵심 요약" 2~4줄. 한 줄에 사실 하나, 명사형으로 끝내고(예: `첫 추첨 2027-01-18, 두 번째 2027-02-15`) 본문에 있는 숫자·날짜만 쓴다. 작은따옴표로 감싼다.
 - `article`: 소식마다 한국어로 풀어 쓴 기사 본문(Markdown, `article: |` 블록). 300자 이상, 보통 400~800자.
   - 첫 문단: 언제, 누가, 무엇을 했는지. 숫자·날짜·대상을 원문 그대로.
   - 이어서 굵은 글씨 한 줄 소제목(`**...**`)으로 나눈 2~4개 문단: 자세한 조건·일정·예외, 이전 값과 비교, 다음 일정.
