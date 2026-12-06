@@ -204,27 +204,63 @@ article.news-card {
   letter-spacing: -0.045em;
   color: #191f28;
 }
+/* 핵심 요약: 워홀 정보의 경험자 이야기 상자와 같은 노란 상자(DESIGN.md "강조 상자"). */
 .news-keypoints {
-  margin: 0 0 28px;
-  padding: 18px 22px;
-  border-radius: 14px;
-  background: #f8f9fa;
+  margin: 0 0 32px;
+  padding: 18px 22px 20px;
+  border-radius: 18px;
+  background: #fff8eb;
 }
 .news-keypoints h2 {
-  margin: 0 0 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0 0 12px;
+  padding: 5px 11px 5px 9px;
+  border-radius: 999px;
+  background: #ffe9c4;
   font-size: 13px;
-  font-weight: 700;
-  color: #4e5968;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: #8a4b00;
+}
+.news-keypoints h2::before {
+  content: '';
+  flex-shrink: 0;
+  width: 15px;
+  height: 15px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")
+    center / contain no-repeat;
 }
 .news-keypoints ul {
   display: grid;
-  gap: 6px;
+  gap: 10px;
   margin: 0;
-  padding-left: 18px;
+  padding: 0;
+  list-style: none;
+}
+.news-keypoints li {
+  position: relative;
+  padding-left: 16px;
   font-size: 15px;
-  font-weight: 500;
-  line-height: 1.6;
+  font-weight: 600;
+  line-height: 1.7;
+  letter-spacing: -0.01em;
   color: #191f28;
+}
+.news-keypoints li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: calc(0.85em - 3px);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f5a524;
 }
 .news-body {
   gap: 8px;
@@ -380,10 +416,7 @@ article.news-card {
     font-size: 23px;
   }
   .news-keypoints {
-    padding: 15px 16px;
-  }
-  .news-keypoints ul {
-    font-size: 14px;
+    padding: 16px 18px 18px;
   }
   .news-body p,
   .news-body li {

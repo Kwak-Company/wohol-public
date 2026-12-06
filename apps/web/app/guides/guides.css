@@ -332,36 +332,111 @@
   outline-offset: 2px;
 }
 
-/* 본문 상자: 경험자 이야기·흔한 오해·알아두기 */
+/*
+ * 본문 상자: 경험자 이야기·흔한 오해·알아두기.
+ * 테두리 없이 옅은 바탕만 두고, 머리에 아이콘이 붙은 pill 라벨을 단다.
+ * 색은 --box-bg(바탕), --box-tag(라벨 바탕), --box-ink(라벨 글자), --box-dot(글머리)로 갈아 끼운다.
+ */
 .guide-box {
-  margin: 18px 0;
-  padding: 16px 18px;
-  border: 1px solid #e5e8eb;
+  --box-bg: #f8f9fa;
+  --box-tag: #e8f0fe;
+  --box-ink: #2368df;
+  --box-dot: #8fb5f5;
+  --box-line: #eceef1;
+  --box-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 11v5.5M12 7.5v.01'/%3E%3C/svg%3E");
+  margin: 24px 0;
+  padding: 18px 22px 20px;
   border-radius: 18px;
-  background: #f8f9fa;
+  background: var(--box-bg);
 }
 .guide-box > :last-child {
   margin-bottom: 0;
 }
 .guide-body .guide-box-label {
-  margin: 0 0 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0 0 12px;
+  padding: 5px 11px 5px 9px;
+  border-radius: 999px;
+  background: var(--box-tag);
   font-size: 13px;
   font-weight: 800;
-  color: #2368df;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--box-ink);
+}
+.guide-body .guide-box-label::before {
+  content: '';
+  flex-shrink: 0;
+  width: 15px;
+  height: 15px;
+  background: currentColor;
+  -webkit-mask: var(--box-icon) center / contain no-repeat;
+  mask: var(--box-icon) center / contain no-repeat;
+}
+.guide-body .guide-box p,
+.guide-body .guide-box li {
+  color: #333d4b;
+  line-height: 1.75;
+}
+/* 글머리는 기본 점 대신 상자 색의 작은 점을 첫 줄 가운데에 맞춘다. */
+.guide-body .guide-box ul {
+  gap: 10px;
+  padding-left: 0;
+  list-style: none;
+}
+.guide-body .guide-box ul > li {
+  position: relative;
+  padding-left: 16px;
+}
+.guide-body .guide-box ul > li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: calc(0.875em - 3px);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--box-dot);
+}
+/* 경험자 이야기는 한 줄 한 줄이 다른 사람의 이야기라 가는 선으로 나눈다. */
+.guide-body .guide-box-community ul {
+  gap: 0;
+}
+.guide-body .guide-box-community ul > li {
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+.guide-body .guide-box-community ul > li::before {
+  top: calc(10px + 0.875em - 3px);
+}
+.guide-body .guide-box-community ul > li:first-child {
+  padding-top: 0;
+}
+.guide-body .guide-box-community ul > li:first-child::before {
+  top: calc(0.875em - 3px);
+}
+.guide-body .guide-box-community ul > li:last-child {
+  padding-bottom: 0;
+}
+.guide-body .guide-box-community ul > li + li {
+  border-top: 1px solid var(--box-line);
 }
 .guide-box-community {
-  border-color: #ffe1b0;
-  background: #fffaf0;
-}
-.guide-body .guide-box-community .guide-box-label {
-  color: #a85a00;
+  --box-bg: #fff8eb;
+  --box-tag: #ffe9c4;
+  --box-ink: #8a4b00;
+  --box-dot: #f5a524;
+  --box-line: #f8e4bf;
+  --box-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-8l-5 4v-4H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z'/%3E%3C/svg%3E");
 }
 .guide-box-myth {
-  border-color: #ffd0d0;
-  background: #fff4f4;
-}
-.guide-body .guide-box-myth .guide-box-label {
-  color: #c23a3a;
+  --box-bg: #fff5f5;
+  --box-tag: #ffe1e1;
+  --box-ink: #c23a3a;
+  --box-dot: #f28b8b;
+  --box-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7.5v5.5M12 16.5v.01'/%3E%3C/svg%3E");
 }
 
 .guide-related {
