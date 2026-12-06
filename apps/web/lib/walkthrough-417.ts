@@ -48,6 +48,8 @@ export type WalkField =
       link?: string;
       /** 화면 문장 아래 붙이는 한국어 뜻 */
       ko?: string;
+      /** 요약 표의 값. 있으면 text는 왼쪽 항목 이름, value는 오른쪽 값으로 나눠 그린다 */
+      value?: string;
     }
   /** 휴대폰 그림 옆 회색 상자 목록(인증 앱 안내 화면) */
   | { kind: 'card'; phone: boolean; title: string; items: string[]; ko?: string }
@@ -1414,15 +1416,16 @@ export const WALK_STEPS: WalkStep[] = [
             text: 'Confirm that the following information is correct and that it is in the correct fields.',
             ko: '정보 확인 · 칸 뒤바뀜 확인',
           },
-          { kind: 'info', text: 'Family name  HONG', ko: '성' },
-          { kind: 'info', text: 'Given names  KILDONG', ko: '이름' },
-          { kind: 'info', text: 'Sex  Male', ko: '성별' },
-          { kind: 'info', text: 'Date of birth  01 Jan 2000', ko: '생년월일' },
-          { kind: 'info', text: 'Country of birth  KOREA, SOUTH', ko: '태어난 나라' },
-          { kind: 'info', text: 'Passport number  M12345678', ko: '여권 번호' },
+          { kind: 'info', text: 'Family name', value: 'HONG', ko: '성' },
+          { kind: 'info', text: 'Given names', value: 'KILDONG', ko: '이름' },
+          { kind: 'info', text: 'Sex', value: 'Male', ko: '성별' },
+          { kind: 'info', text: 'Date of birth', value: '01 Jan 2000', ko: '생년월일' },
+          { kind: 'info', text: 'Country of birth', value: 'KOREA, SOUTH', ko: '태어난 나라' },
+          { kind: 'info', text: 'Passport number', value: 'M12345678', ko: '여권 번호' },
           {
             kind: 'info',
-            text: 'Country of passport  KOREA, REPUBLIC OF (SOUTH) - KOR',
+            text: 'Country of passport',
+            value: 'KOREA, REPUBLIC OF (SOUTH) - KOR',
             ko: '여권 발급 나라',
           },
           {
