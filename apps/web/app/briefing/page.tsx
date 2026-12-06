@@ -15,7 +15,7 @@ export function generateMetadata(): Metadata {
   const latest = loadBriefings()[0];
   return {
     title: '이번 주 호주 뉴스와 워홀 소식 | 워홀닷컴',
-    description: latest ? `${latest.title} — ${latest.summary}` : DESCRIPTION,
+    description: latest ? `${latest.title}: ${latest.summary}` : DESCRIPTION,
   };
 }
 

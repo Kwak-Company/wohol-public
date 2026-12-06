@@ -57,6 +57,18 @@ description: Use when writing and publishing the next weekly "호주 뉴스" iss
 - `upcoming`: 지난 날짜는 빼고, 새로 알게 된 날짜를 넣는다. 날짜순.
 - 본문(운영자 한마디)은 비워 둔다(비면 화면에서 숨는다). 운영자가 나중에 쓴다.
 
+### 문체(AI 티 지우기)
+
+블로그 문체 규칙(`docs/마케팅/blog/SETUP.md` "문체 규칙")을 뉴스에도 적용한다.
+
+- **줄표(—, ―)를 쓰지 않는다.** `sources[].title`은 원문 제목 그대로 두므로 예외다. 제목에서 두 내용을 이을 때는 쉼표나 콜론을 쓴다. 예: `세컨·써드 워홀 사전 등록 시작, 2/28까지는 바로 신청 가능`, `2026-27 정원: 세컨 45,000명, 써드 25,000명`. 콜론 뒤에 공백이 오는 값은 YAML에서 작은따옴표로 감싼다.
+- 항목 제목은 신문 제목처럼 명사형으로 짧게 쓴다. "~해야 할 이유", "~란?", "알아보자" 같은 문장형·질문형 제목은 쓰지 않는다.
+- 분열문("~할 점은 ~다", "핵심은 ~"), 도치법, 상투적 비유를 쓰지 않는다.
+- "중요한", "다양한", "주목할 만한", "꼭 알아두세요", "~에 큰 영향을 미칠 수 있어요" 같은 빈 강조와 막연한 전망을 쓰지 않는다. 원문에 없는 영향·전망을 덧붙이지 않는다.
+- 요약 끝에 일반론 한 줄(예: "금리는 생활비에 영향을 줘요")을 붙이지 않는다. 독자가 할 일이 원문에 근거해 분명할 때만 한 문장으로 쓴다.
+- 짧게 쓴다. 한 문장에 한 가지 사실만 담는다. 이모지를 본문에 쓰지 않는다.
+- 다 쓴 뒤 독자(호주 6개월째 워홀러, 29세, 비자·돈 걱정이 많음) 관점에서 "그래서 나한테 무슨 일인데?"에 답이 되는지 읽고 고친다.
+
 ## 5. 출처 기록
 
 `docs/sources/australia-news-briefing.md`에 `## <YYYY-MM-DD> (`apps/web/content/briefings/<YYYY-MM-DD>.md`)` 절을 직전 회와 같은 표 형식으로 맨 위 회차 절 앞에 추가한다(출처, 페이지 갱신일, 확인일, 반영한 내용, 반영 위치). 싣지 않은 소식도 그 절 아래에 이유와 함께 적는다. 비자 규칙이 바뀐 소식이면 `docs/sources/australia-whm-417.md`에도 한 줄 남긴다.
@@ -66,6 +78,7 @@ description: Use when writing and publishing the next weekly "호주 뉴스" iss
 ```bash
 pnpm install --frozen-lockfile
 pnpm --filter web check:briefings
+grep -nF -e "—" -e "―" apps/web/content/briefings/<YYYY-MM-DD>.md | grep -v "      - title:"  # 출력이 없어야 한다(출처 제목 줄은 제외)
 npx prettier --check --end-of-line auto <바꾼 파일들>
 pnpm build
 ```
@@ -94,7 +107,7 @@ pnpm build
 
 **게시 조건.** 아래를 모두 만족할 때만 머지한다.
 
-1. 6절 검증 명령이 모두 종료 코드 0이다.
+1. 6절 검증 명령이 모두 종료 코드 0이고, 줄표 검사 출력이 없다.
 2. 7절 재검토에서 남은 불일치가 없다.
 3. 모든 `must` 항목에 공식 원문 출처가 있다.
 4. 바꾼 파일이 `apps/web/content/briefings/<YYYY-MM-DD>.md`, `docs/sources/australia-news-briefing.md`, (필요하면) `docs/sources/australia-whm-417.md`뿐이다. 코드·설정·다른 콘텐츠는 바꾸지 않는다.
