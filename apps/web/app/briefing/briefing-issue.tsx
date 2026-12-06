@@ -24,7 +24,17 @@ export function BriefingIssue({ briefing, backLink }: { briefing: Briefing; back
         ) : (
           <p className="news-eyebrow">호주 뉴스</p>
         )}
-        <h1 className="news-issue-title">{briefing.title}</h1>
+        <h1 className="news-issue-title">
+          {/* eslint-disable-next-line @next/next/no-img-element -- 장식용 Fluent Emoji (MIT) */}
+          <img
+            className="news-issue-emoji"
+            src="/emoji/newspaper.png"
+            alt=""
+            width={32}
+            height={32}
+          />
+          {briefing.title}
+        </h1>
         <p className="news-meta">
           <time dateTime={briefing.publishedOn}>{date}</time>
           <span aria-hidden="true">·</span>

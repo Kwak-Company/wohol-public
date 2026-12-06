@@ -49,12 +49,20 @@
   color: #2368df;
 }
 .news-issue-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin: 0 0 8px;
   font-size: 30px;
   font-weight: 800;
   line-height: 1.3;
   letter-spacing: -0.045em;
   color: #191f28;
+}
+.news-issue-emoji {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
 }
 .news-issue-head .news-meta {
   margin: 0;
@@ -341,7 +349,12 @@ article.news-card {
 
 @media (max-width: 700px) {
   .news-issue-title {
+    gap: 8px;
     font-size: 24px;
+  }
+  .news-issue-emoji {
+    width: 26px;
+    height: 26px;
   }
   .news-lead {
     padding: 22px 20px 20px;

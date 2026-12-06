@@ -66,6 +66,7 @@
 .nav-link {
   display: inline-flex;
   align-items: center;
+  gap: 6px;
   min-height: 40px;
   padding: 0 14px;
   border: 0;
@@ -80,6 +81,12 @@
   transition:
     background-color 160ms ease,
     color 160ms ease;
+}
+/* 메뉴 앞 Fluent Emoji. .top-nav img(로고 크기)보다 구체적으로 지정한다. */
+.top-nav .nav-emoji {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
 }
 .landing-shell .nav-link:hover {
   background: #f3f7ff;
@@ -202,9 +209,14 @@
     font-size: 13px;
   }
   .nav-link {
+    gap: 4px;
     min-height: 44px;
     padding: 0 9px;
     font-size: 13px;
+  }
+  .top-nav .nav-emoji {
+    width: 18px;
+    height: 18px;
   }
   .site-footer {
     padding: 22px 18px 26px;

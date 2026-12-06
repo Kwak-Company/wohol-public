@@ -4,28 +4,47 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import AuthNav from './auth-nav';
 
-type PageLink = { href: string; label: string; match: (path: string) => boolean };
+type PageLink = {
+  href: string;
+  label: string;
+  /** public/emoji 아래 Fluent Emoji 3D 파일 이름 (MIT, microsoft/fluentui-emoji) */
+  emoji: string;
+  match: (path: string) => boolean;
+};
 
-/** 페이지 메뉴. 메뉴와 메뉴 사이마다 얇은 세로선을 둔다. */
+/**
+ * 페이지 메뉴. 메뉴와 메뉴 사이마다 얇은 세로선을 둔다.
+ * 순서: 첫 화면이자 핵심 기능인 승인 현황을 맨 앞에 두고, 나머지는 워홀러가 거치는 순서
+ * (준비 → 신청 → 호주 생활 → 세컨 비자)대로 놓는다. 링크 모음은 어느 단계에나 쓰는 도구라 맨 끝이다.
+ * 근거는 docs/개발/frontend/UI_GUIDE.md "상단 메뉴" 절에 적는다.
+ */
 const PAGE_LINKS: PageLink[] = [
-  { href: '/', label: '승인 현황', match: (path) => path === '/' },
+  { href: '/', label: '승인 현황', emoji: 'bar-chart', match: (path) => path === '/' },
+  {
+    href: '/guides',
+    label: '워홀 정보',
+    emoji: 'kangaroo',
+    match: (path) => path.startsWith('/guides') && !path.startsWith('/guides/apply-417'),
+  },
   {
     href: '/guides/apply-417',
     label: '신청 따라하기',
+    emoji: 'memo',
     match: (path) => path.startsWith('/guides/apply-417'),
+  },
+  {
+    href: '/briefing',
+    label: '호주 뉴스',
+    emoji: 'newspaper',
+    match: (path) => path.startsWith('/briefing'),
   },
   {
     href: '/second-visa-calculator',
     label: '근무일 계산기',
+    emoji: 'spiral-calendar',
     match: (path) => path.startsWith('/second-visa-calculator'),
   },
-  { href: '/briefing', label: '호주 뉴스', match: (path) => path.startsWith('/briefing') },
-  {
-    href: '/guides',
-    label: '워홀 정보',
-    match: (path) => path.startsWith('/guides') && !path.startsWith('/guides/apply-417'),
-  },
-  { href: '/links', label: '링크 모음', match: (path) => path.startsWith('/links') },
+  { href: '/links', label: '링크 모음', emoji: 'link', match: (path) => path.startsWith('/links') },
 ];
 
 /** 페이지 이동 메뉴와 계정 메뉴. 지금 보고 있는 페이지만 강조한다. */
@@ -48,7 +67,7 @@ export default function NavMenu() {
   return (
     <div className="nav-menu">
       <div className="nav-pages" ref={pagesRef}>
-        {PAGE_LINKS.map(({ href, label, match }, index) => {
+        {PAGE_LINKS.map(({ href, label, emoji, match }, index) => {
           const active = match(pathname);
           return (
             <Fragment key={href}>
@@ -58,6 +77,14 @@ export default function NavMenu() {
                 className={`nav-link${active ? ' active' : ''}`}
                 aria-current={active ? 'page' : undefined}
               >
+                {/* eslint-disable-next-line @next/next/no-img-element -- 64px 장식용 아이콘이라 최적화가 필요 없다. */}
+                <img
+                  className="nav-emoji"
+                  src={`/emoji/${emoji}.png`}
+                  alt=""
+                  width={20}
+                  height={20}
+                />
                 {label}
               </Link>
             </Fragment>
