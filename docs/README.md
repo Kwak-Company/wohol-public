@@ -2,7 +2,7 @@
 
 | 폴더 | 내용 | 주요 문서 |
 | --- | --- | --- |
-| [`기획/`](기획/) | 무엇을 왜 만드는지 정한 문서 | [PRD](기획/PRD.md), 기능별 구현안([`proposals/`](기획/proposals/)), 조사([`research/`](기획/research/)) |
+| [`기획/`](기획/) | 무엇을 왜 만드는지 정한 문서 | [PRD](기획/PRD.md), [엔드픽처](기획/VISION.md), 기능별 구현안([`proposals/`](기획/proposals/)), 조사([`research/`](기획/research/)) |
 | [`개발/`](개발/) | 어떻게 만들고 운영하는지 정한 문서 | [아키텍처](개발/ARCHITECTURE.md), [ADR 목록](개발/ADR.md)([`adr/`](개발/adr/)), [프론트엔드](개발/frontend/), [백엔드](개발/backend/), [운영](개발/operations/), [커밋 규칙](개발/COMMIT_CONVENTION.md) |
 | [`마케팅/`](마케팅/) | 밖으로 내보내는 결과물 | 네이버 블로그 원고·이미지·발행 기록([`blog/`](마케팅/blog/)) |
 | [`sources/`](sources/) | 비자·세금·정책 근거 링크와 확인일 대장. 기획·개발·화면이 함께 가리킨다 | [작성 형식](sources/README.md) |

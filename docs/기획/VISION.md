@@ -1,6 +1,6 @@
 # 워홀닷컴 엔드픽처
 
-이 문서는 워홀닷컴이 장기적으로 되고 싶은 모습과 거기까지 가는 순서를 적는다. **구현 범위를 정하는 문서가 아니다.** 실제로 만들 기능은 `docs/PRD.md`와 `docs/proposals/`의 PRD에서 확정한다. 여기 적힌 기능을 PRD 없이 먼저 만들지 않는다.
+이 문서는 워홀닷컴이 장기적으로 되고 싶은 모습과 거기까지 가는 순서를 적는다. **구현 범위를 정하는 문서가 아니다.** 실제로 만들 기능은 `docs/기획/PRD.md`와 `docs/기획/proposals/`의 PRD에서 확정한다. 여기 적힌 기능을 PRD 없이 먼저 만들지 않는다.
 
 - 작성일: 2026-12-06
 - 상태: 운영자 구상 정리. 열기 기준 숫자는 초안이다.
@@ -127,6 +127,6 @@
 
 ## 관련 문서
 
-- `docs/PRD.md`: 현재 확정된 범위와 다음 범위
-- `docs/proposals/PRD-tips-guides.md`: 궁금한 워홀 정보
-- `docs/proposals/PRD-second-visa-calculator.md`: 세컨·써드 계산기
+- `docs/기획/PRD.md`: 현재 확정된 범위와 다음 범위
+- `docs/기획/proposals/PRD-tips-guides.md`: 궁금한 워홀 정보
+- `docs/기획/proposals/PRD-second-visa-calculator.md`: 세컨·써드 계산기
