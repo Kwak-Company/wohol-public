@@ -139,6 +139,18 @@ export const WALK_SOURCES = {
     pageUpdatedOn: '2026-11-05',
     checkedOn: '2026-12-06',
   },
+  embassySeoul: {
+    title: '주한호주대사관: 비자와 시민권(비자 사무소 운영 종료 안내)',
+    url: 'https://southkorea.embassy.gov.au/seolkorean/visa_main.html',
+    pageUpdatedOn: null,
+    checkedOn: '2026-12-06',
+  },
+  healthArrange: {
+    title: 'Arrange your health examinations',
+    url: 'https://immi.homeaffairs.gov.au/help-support/meeting-our-requirements/health/arrange-your-health-examinations',
+    pageUpdatedOn: '2026-11-04',
+    checkedOn: '2026-12-06',
+  },
   surcharges: {
     title: 'Surcharges for payments',
     url: 'https://immi.homeaffairs.gov.au/Visa-subsite/Pages/Fees-and-charges/surcharges-for-visa-payments.aspx',
@@ -1473,11 +1485,11 @@ export const WALK_STEPS: WalkStep[] = [
             kind: 'text',
             label: 'Office',
             required: true,
-            value: 'China, Beijing ▾',
+            value: '목록에서 가장 가까운 곳 ▾',
             note: {
               ko: '가까운 사무소',
-              how: '글자를 치면 목록이 좁혀짐 · 한국 사무소 없음(2026-12-06) → 가까운 곳. 예) China, Beijing',
-              warn: 'Korea 검색 안 됨 → 목록에서만 선택',
+              how: '서울 사무소 폐쇄 → 목록에 한국 없음 → 목록 중 지금 있는 곳에서 가장 가까운 곳 · 글자를 치면 목록이 좁혀짐',
+              warn: '옛 블로그의 South Korea, Seoul은 지금 없음 · 면접이 필요할 때 갈 곳일 뿐',
             },
           },
         ],
@@ -1606,6 +1618,12 @@ export const WALK_STEPS: WalkStep[] = [
       },
     ],
     steps: ['맨 위 TRN(신청서 번호)을 적어 두세요. 나중에 신청서를 찾을 때 써요.'],
+    facts: [
+      {
+        text: '2026-06-30 주한호주대사관 비자 사무소 운영 종료 → 문의·서류는 ImmiAccount로',
+        source: 'embassySeoul',
+      },
+    ],
   },
   {
     id: 'f07',
@@ -2880,13 +2898,17 @@ export const WALK_STEPS: WalkStep[] = [
     steps: [
       'My applications summary → 상태 확인 (제출 직후 Received)',
       'View details → 메시지·첨부 서류',
-      '신체검사 필요하면 이민성이 알림 (미리 받아도 됨)',
+      '신체검사 요청 오면 → HAP ID·검사 목록 받음 → 지정 병원(panel physician) 예약',
       '빠뜨린 서류 → ImmiAccount에서 첨부',
     ],
     facts: [
       {
         text: '심사 평균 약 3개월 · 승인 전 항공권·일정 확정 X',
         source: 'first417',
+      },
+      {
+        text: '신체검사 기한 = 요청 편지에 적힌 날짜 (정해진 28일 아님) · 못 맞추면 ImmiAccount에 사유 첨부',
+        source: 'healthArrange',
       },
     ],
     next: {
