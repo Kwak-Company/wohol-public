@@ -67,7 +67,10 @@ function ScreenReplica({ step, nextId }: { step: WalkStep; nextId?: string }) {
             {section.fields.map((field, fieldIndex) => {
               if (field.kind === 'info' && field.value) {
                 return (
-                  <p key={fieldIndex} className="walk-screen-info walk-screen-pair">
+                  <p
+                    key={fieldIndex}
+                    className={`walk-screen-info walk-screen-pair${field.tone ? ` walk-screen-info-${field.tone}` : ''}`}
+                  >
                     <span className="walk-screen-pair-label">{field.text}</span>
                     <span className="walk-screen-pair-value">{field.value}</span>
                     {field.ko ? <span className="walk-screen-info-ko">{field.ko}</span> : null}

@@ -1197,3 +1197,15 @@ button.walk-nav-count.open {
 .walk-screen-pair .walk-screen-info-ko {
   grid-column: 1 / -1;
 }
+
+/* 마지막 요약 화면: 왼쪽 묶음 이름, 오른쪽 수정 링크 */
+.walk-screen-pair.walk-screen-info-sub {
+  margin-top: 0;
+  align-items: baseline;
+}
+.walk-screen-pair.walk-screen-info-sub .walk-screen-pair-value {
+  font-size: 14px;
+  font-weight: 400;
+  color: #2b3a52;
+  text-decoration: underline;
+}
