@@ -3,6 +3,7 @@
 // 마우스를 올리거나 초점이 있으면 멈추고, 멈춤 버튼과 "움직임 줄이기" 설정을 따른다.
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
+// 클라이언트 컴포넌트라 node:fs를 쓰는 lib/briefings.ts에서는 타입만 가져온다.
 import type { BriefingHeadline } from '../../lib/briefings';
 import { BRIEFING_EVENTS, trackEvent } from '../../lib/analytics';
 
@@ -67,8 +68,8 @@ export default function BriefingTicker({
       <div className="briefing-ticker-window">
         {/* 넘어갈 때마다 읽지 않도록 aria-live를 두지 않는다. 전체 목록은 왼쪽 링크로 간다. */}
         <Link
-          key={current.anchor}
-          href={`/briefing/${week}#${current.anchor}`}
+          key={current.slug}
+          href={`/briefing/${week}/${current.slug}`}
           className={`briefing-ticker-item${canRotate ? ' is-animated' : ''}`}
           onClick={() =>
             trackEvent(BRIEFING_EVENTS.homeCardClick, {

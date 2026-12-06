@@ -47,11 +47,19 @@ description: Use when writing and publishing the next weekly "호주 뉴스" iss
 
 ## 4. 파일 쓰기
 
-직전 회 파일과 같은 frontmatter 구조를 쓴다: `title`, `publishedOn`, `summary`, `items[]`(`tier`, `title`, `summary`, `sources[]`의 `title`·`url`·`pageUpdatedOn`(있으면)·`checkedOn`·`note`(선택), `related`(선택: `href`, `label`)), `upcoming[]`(`date`, `label`, `href` 선택).
+직전 회 파일과 같은 frontmatter 구조를 쓴다: `title`, `publishedOn`, `summary`, `items[]`(`tier`, `slug`, `title`, `summary`, `article`, `sources[]`의 `title`·`url`·`pageUpdatedOn`(있으면)·`checkedOn`·`note`(선택), `related`(선택: `href`, `label`)), `upcoming[]`(`date`, `label`, `href` 선택).
 
 - `title`: `<월> <N>째 주 호주 뉴스` (예: `12월 둘째 주 호주 뉴스`).
 - `summary`: 이번 회 핵심을 쉼표로 이은 한 줄.
-- 항목 순서는 `must` → `life` → `big`. 항목 `title`은 한 줄로 끝나는 길이, `summary`는 1~3문장 해요체.
+- 항목 순서는 `must` → `life` → `big`. 항목 `title`은 한 줄로 끝나는 길이, `summary`는 1~3문장 해요체(목록 한 줄 요약이자 기사 첫머리·검색 설명).
+- `slug`: 기사 주소 `/briefing/<회차 날짜>/<slug>`의 끝. 소문자 영어·숫자·하이픈으로 내용을 나타낸다(예: `rba-rate-decision-december`). 회 안에서 겹치지 않는다.
+- `article`: 소식마다 한국어로 풀어 쓴 기사 본문(Markdown, `article: |` 블록). 300자 이상, 보통 400~800자.
+  - 첫 문단: 언제, 누가, 무엇을 했는지. 숫자·날짜·대상을 원문 그대로.
+  - 이어서 굵은 글씨 한 줄 소제목(`**...**`)으로 나눈 2~4개 문단: 자세한 조건·일정·예외, 이전 값과 비교, 다음 일정.
+  - 마지막 `**워홀러에게는**`: 독자에게 해당하는지, 원문에 근거해 분명한 할 일. 근거가 없으면 이 문단을 빼고 사실로 끝낸다.
+  - 원문에 없는 사실·전망·이유를 덧붙이지 않는다. 확인하지 못한 수치는 "확인하지 못해 싣지 않았다"고 적는다.
+  - 정부 발표문·법령은 내용을 자세히 옮겨도 되지만, 언론 기사는 문장을 번역해 옮기지 않고 확인한 사실만 새로 쓴다(저작권).
+  - 원문 링크는 본문에 넣지 않는다. 기사 아래 "이 기사의 원문"에 `sources`가 자동으로 나온다.
 - 날짜는 `YYYY-MM-DD`, 돈은 AUD, 시각에는 시간대(AEDT 등)를 붙인다. `checkedOn`은 실제로 연 날이다.
 - `related.href`는 사이트 안 경로만 쓴다(예: `/second-visa-calculator`, `/guides/<slug>`, `/`). 있는 경로인지 `apps/web/app/`과 `apps/web/content/guides/`에서 확인한다.
 - `upcoming`: 지난 날짜는 빼고, 새로 알게 된 날짜를 넣는다. 날짜순.

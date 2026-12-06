@@ -19,10 +19,12 @@ export const CALCULATOR_EVENTS = {
 
 export type CalculatorNextAction = 'guide' | 'status' | 'register' | 'login';
 
-/** 주간 브리핑 이벤트(PRD-weekly-briefing B6). */
+/** 호주 뉴스(주간 브리핑) 이벤트(PRD-weekly-briefing B6). */
 export const BRIEFING_EVENTS = {
   /** 회 화면이 보일 때 한 번. {week} */
   view: 'briefing_view',
+  /** 기사 화면이 보일 때 한 번. {week, slug, tier} */
+  articleView: 'briefing_article_view',
   /** 원문 링크를 눌렀을 때. {week, tier} */
   sourceClick: 'briefing_source_click',
   /** 사이트 내 관련 화면 링크를 눌렀을 때. {week, target: href} */

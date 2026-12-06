@@ -1,4 +1,4 @@
-/* 호주 뉴스(주간 브리핑). 가이드 화면(guides.css)의 헤더·콘텐츠 폭·묶음 제목·한 줄 목록을 함께 쓴다.
+/* 호주 뉴스(주간 브리핑). 가이드 화면(guides.css)의 헤더·콘텐츠 폭·묶음 제목·한 줄 목록·글 틀을 함께 쓴다.
    색·면·글자는 docs/개발/frontend/DESIGN.md를 따른다. */
 .briefing-issue,
 .briefing-past {
@@ -18,78 +18,10 @@
   min-width: 0;
 }
 
-/* 소식 행: 접힌 상태는 가이드 목록과 같은 한 줄, 누르면 아래로 펼친다. */
-.briefing-row-item {
-  /* 홈 띠에서 #must-1 같은 주소로 들어오면 위쪽에 여유를 둔다. */
-  scroll-margin-top: 24px;
-}
-.briefing-row > summary {
-  cursor: pointer;
-  list-style: none;
-}
-.briefing-row > summary::-webkit-details-marker {
-  display: none;
-}
-.briefing-row-arrow {
-  transition: transform 0.15s;
-}
-.briefing-row[open] .briefing-row-arrow {
-  transform: rotate(90deg);
-  color: #2d78ed;
-}
-/* 펼치면 한 줄 요약 대신 아래 전체 요약을 보여준다. */
-.briefing-row[open] .guide-row-desc {
-  display: none;
-}
-.briefing-row-item:target > .briefing-row > summary {
-  background: #f3f8ff;
-}
-.briefing-row-body {
-  display: grid;
-  gap: 12px;
-  padding: 0 24px 20px;
-}
-.briefing-item-summary {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.65;
-  color: #4e5968;
-}
-.briefing-sources {
-  list-style: none;
-  margin: 0;
-  padding: 10px 0 0;
-  display: grid;
-  gap: 6px;
-  border-top: 1px solid #f2f4f6;
-}
-.briefing-sources li {
-  display: grid;
-  gap: 2px;
-  min-width: 0;
-}
-.briefing-sources a {
-  font-size: 13px;
-  color: #2368df;
-  text-decoration: underline;
-  text-decoration-color: rgba(35, 104, 223, 0.35);
-  text-underline-offset: 2px;
-  overflow-wrap: anywhere;
-}
-.briefing-sources a:hover,
-.briefing-sources a:focus-visible {
-  text-decoration-color: currentColor;
-}
-.briefing-external {
-  margin-left: 4px;
-  font-size: 12px;
-}
-.briefing-sources li span:last-child {
-  font-size: 12px;
-  color: #6b7684;
-}
+/* 기사 페이지: 가이드 글(guide-article·guide-body·guide-sources)과 같은 틀에 관련 화면 버튼을 더한다. */
 .briefing-related {
-  justify-self: start;
+  display: inline-block;
+  margin-top: 8px;
   padding: 8px 15px;
   border-radius: 999px;
   border: 1px solid #d1d6db;
@@ -146,10 +78,6 @@
 }
 
 @media (max-width: 700px) {
-  .briefing-row-body {
-    padding: 0 18px 18px;
-  }
-  .briefing-item-summary,
   .briefing-note {
     font-size: 14px;
   }

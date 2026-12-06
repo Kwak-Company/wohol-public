@@ -44,6 +44,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly' as const,
       priority: 0.6,
     })),
+    // 기사마다 검색 제목이 따로 있으므로 각 기사 주소를 싣는다.
+    ...briefings.flatMap((briefing) =>
+      briefing.items.map((item) => ({
+        url: `${SITE_URL}/briefing/${briefing.week}/${item.slug}`,
+        lastModified: briefing.publishedOn,
+        changeFrequency: 'monthly' as const,
+        priority: 0.6,
+      })),
+    ),
     { url: `${SITE_URL}/links`, changeFrequency: 'monthly', priority: 0.5 },
     { url: `${SITE_URL}/privacy`, changeFrequency: 'yearly', priority: 0.1 },
   ];

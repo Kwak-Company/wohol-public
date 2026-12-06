@@ -1,4 +1,4 @@
-// 주간 워홀 브리핑 Markdown 파일을 읽고 검증한다(ADR-017).
+// 호주 뉴스(주간 브리핑) Markdown 파일을 읽고 검증한다(ADR-017).
 // Next 빌드와 `check:briefings` 스크립트(node 타입 제거 실행)가 함께 쓰므로
 // Next 전용 기능이나 경로 별칭(@/)을 쓰지 않는다.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -24,10 +24,19 @@ export type BriefingTier = keyof typeof BRIEFING_TIERS;
 
 export type BriefingLink = { href: string; label: string };
 
+/** 기사 본문 최소 글자 수. 한 줄 요약만 있는 기사를 막는다. */
+export const ARTICLE_MIN_LENGTH = 300;
+const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
 export type BriefingItem = {
   tier: BriefingTier;
+  /** 기사 주소(`/briefing/<week>/<slug>`)의 끝. 소문자 영어·숫자·하이픈, 회 안에서 겹치지 않는다. */
+  slug: string;
   title: string;
+  /** 목록 한 줄 요약이자 기사 첫머리·검색 설명. */
   summary: string;
+  /** 한국어로 풀어 쓴 기사 본문(Markdown). */
+  article: string;
   sources: ContentSource[];
   /** 사이트 내 관련 화면. href는 `/`로 시작하는 내부 경로다. */
   related: BriefingLink | null;
@@ -57,6 +66,12 @@ function parseItems(value: unknown, errors: string[]): BriefingItem[] {
     errors.push('items(소식)가 최소 1개 있어야 한다');
     return items;
   }
+  const slugs = value.map((raw: unknown) => asRecord(raw).slug);
+  slugs.forEach((slug, index) => {
+    if (typeof slug === 'string' && slugs.indexOf(slug) !== index) {
+      errors.push(`items[${index}].slug "${slug}"가 같은 회에서 겹친다`);
+    }
+  });
   value.forEach((raw: unknown, index) => {
     const label = `items[${index}]`;
     const item = asRecord(raw);
@@ -64,8 +79,14 @@ function parseItems(value: unknown, errors: string[]): BriefingItem[] {
     if (typeof item.tier !== 'string' || !(item.tier in BRIEFING_TIERS)) {
       errors.push(`${label}.tier는 ${Object.keys(BRIEFING_TIERS).join(', ')} 중 하나다`);
     }
+    if (typeof item.slug !== 'string' || !SLUG_PATTERN.test(item.slug)) {
+      errors.push(`${label}.slug는 소문자 영어·숫자·하이픈이다(예: rba-rate-decision)`);
+    }
     if (!isText(item.title)) errors.push(`${label}.title이 없다`);
     if (!isText(item.summary)) errors.push(`${label}.summary가 없다`);
+    if (!isText(item.article) || item.article.trim().length < ARTICLE_MIN_LENGTH) {
+      errors.push(`${label}.article(기사 본문)이 ${ARTICLE_MIN_LENGTH}자 이상 있어야 한다`);
+    }
     const sources = parseSources(item.sources, errors, `${label}.sources`);
     let related: BriefingLink | null = null;
     if (item.related !== undefined && item.related !== null) {
@@ -81,8 +102,10 @@ function parseItems(value: unknown, errors: string[]): BriefingItem[] {
     if (errors.length === before) {
       items.push({
         tier: item.tier as BriefingTier,
+        slug: item.slug as string,
         title: item.title as string,
         summary: item.summary as string,
+        article: (item.article as string).trim(),
         sources,
         related,
       });
@@ -203,26 +226,33 @@ export function groupByTier(items: BriefingItem[]) {
     .filter((group) => group.items.length > 0);
 }
 
-/** 회 화면에서 항목의 위치 이름. 등급 안에서 1부터 센다. 예: must-1 */
-export function itemAnchor(tier: BriefingTier, indexInTier: number): string {
-  return `${tier}-${indexInTier + 1}`;
+/** 기사 주소. */
+export function articlePath(week: string, slug: string): string {
+  return `/briefing/${week}/${slug}`;
 }
 
-export type BriefingHeadline = { anchor: string; tier: BriefingTier; emoji: string; title: string };
+/** 회 화면·홈 띠와 같은 순서(등급 순)로 늘어놓은 소식. */
+export function orderedItems(briefing: Briefing): BriefingItem[] {
+  return groupByTier(briefing.items).flatMap((group) => group.items);
+}
 
-/** 홈 상단 띠에 넘겨 보여줄 제목 목록. 회 화면과 같은 등급 순서다. */
+export type BriefingHeadline = { slug: string; tier: BriefingTier; title: string };
+
+/** 홈 상단 띠에 넘겨 보여줄 제목 목록. 회 화면과 같은 순서다. */
 export function briefingHeadlines(briefing: Briefing): BriefingHeadline[] {
-  return groupByTier(briefing.items).flatMap((group) =>
-    group.items.map((item, index) => ({
-      anchor: itemAnchor(group.tier, index),
-      tier: group.tier,
-      emoji: group.emoji,
-      title: item.title,
-    })),
-  );
+  return orderedItems(briefing).map((item) => ({
+    slug: item.slug,
+    tier: item.tier,
+    title: item.title,
+  }));
 }
 
 const markdown = createMarkdown();
+
+/** 기사 본문을 HTML로 바꾼다. 저장소에 커밋된 파일이다. 사용자 입력이 아니다. */
+export function renderBriefingArticle(article: string): string {
+  return markdown.parse(article, { async: false });
+}
 
 /** 운영자 한마디를 HTML로 바꾼다. 운영자가 저장소에 커밋한 파일이다. 사용자 입력이 아니다. */
 export function renderBriefingNote(body: string): string {

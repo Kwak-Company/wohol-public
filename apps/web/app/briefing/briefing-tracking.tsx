@@ -59,20 +59,18 @@ export function BriefingRelatedLink({
   );
 }
 
-/** 홈 띠에서 `#must-1` 같은 주소로 들어오면 그 소식 행을 펼치고 보이게 한다. */
-export function BriefingAnchorOpener() {
+/** 기사 화면이 보일 때 `briefing_article_view`를 한 번 보낸다. */
+export function BriefingArticleViewTracker({
+  week,
+  slug,
+  tier,
+}: {
+  week: string;
+  slug: string;
+  tier: string;
+}) {
   useEffect(() => {
-    const open = () => {
-      const id = decodeURIComponent(window.location.hash.slice(1));
-      if (!id) return;
-      const details = document.getElementById(id)?.querySelector('details');
-      if (!details) return;
-      details.open = true;
-      details.scrollIntoView({ block: 'start' });
-    };
-    open();
-    window.addEventListener('hashchange', open);
-    return () => window.removeEventListener('hashchange', open);
-  }, []);
+    trackEvent(BRIEFING_EVENTS.articleView, { week, slug, tier });
+  }, [week, slug, tier]);
   return null;
 }
