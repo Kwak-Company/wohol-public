@@ -7,7 +7,7 @@ import { PublicCasesQueryDto } from './dto/status.request.dto';
 
 // 공개 현황은 로그인 없이 열려 있지만 외부 접속자에게는 IP별 제한을 건다.
 // 웹 서버가 홈 렌더링마다 내부망(http://api:3001)으로 부르는 호출은 IP 하나에 몰리므로 세지 않는다
-// (skipInternal). 결정 근거는 docs/backend/IMPLEMENTATION_NOTES.md의 "공개 현황 보호".
+// (skipInternal). 결정 근거는 docs/개발/backend/IMPLEMENTATION_NOTES.md의 "공개 현황 보호".
 @Controller(API_PATHS.status.root)
 export class StatusController {
   constructor(private readonly statusService: StatusService) {}

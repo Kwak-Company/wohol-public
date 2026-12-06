@@ -2,7 +2,7 @@
 
 ## 읽을 자료
 
-`docs/proposals/PRD-second-visa-calculator.md`의 F5, 6.5. `apps/api/AGENTS.md`, `docs/backend/API_AND_DATA_CONTRACT.md`, `docs/backend/IMPLEMENTATION_NOTES.md`, `docs/adr/0007-prisma-schema.md`, `docs/adr/0004-kakao-jwt-auth.md`, `packages/contracts/src/index.ts`. 기존 회원 탈퇴 흐름(`apps/api/src/users/`, `apps/web/app/account/withdraw/`). Step 1의 localStorage 저장 형식.
+`docs/기획/proposals/PRD-second-visa-calculator.md`의 F5, 6.5. `apps/api/AGENTS.md`, `docs/개발/backend/API_AND_DATA_CONTRACT.md`, `docs/개발/backend/IMPLEMENTATION_NOTES.md`, `docs/개발/adr/0007-prisma-schema.md`, `docs/개발/adr/0004-kakao-jwt-auth.md`, `packages/contracts/src/index.ts`. 기존 회원 탈퇴 흐름(`apps/api/src/users/`, `apps/web/app/account/withdraw/`). Step 1의 localStorage 저장 형식.
 
 ## 작업
 
@@ -15,7 +15,7 @@
    - 내 기록 삭제
    - 입력값을 실제로 검증한다: 알 수 없는 필드 거부, 날짜 `YYYY-MM-DD`, 우편번호 4자리, 업종은 10개 중 하나, 일한 날 수·풀타임 주 근무일 범위, 근무 기간 개수 상한, 본문 크기 상한
 3. 회원 탈퇴 시 계산기 기록도 삭제되는지 확인한다(외래 키 삭제 연쇄 또는 탈퇴 서비스에서 삭제).
-4. `packages/contracts`에 경로와 요청·응답 타입을 추가하고 `docs/backend/API_AND_DATA_CONTRACT.md`를 갱신한다.
+4. `packages/contracts`에 경로와 요청·응답 타입을 추가하고 `docs/개발/backend/API_AND_DATA_CONTRACT.md`를 갱신한다.
 5. 테스트: 비로그인 401, 저장 후 조회, 덮어쓰기, 오래된 버전으로 저장 시 충돌, 삭제, 잘못된 입력 400, 다른 회원 기록 접근 불가, 탈퇴 후 기록 삭제.
 
 ## 완료 조건

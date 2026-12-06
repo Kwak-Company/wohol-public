@@ -2,8 +2,8 @@
 
 ## 시작할 때
 
-- 제품 범위는 `docs/PRD.md`, 저장소 경계는 `docs/ARCHITECTURE.md`, 현재 API 계약은 `docs/backend/API_AND_DATA_CONTRACT.md`에서 확인한다. 구현상 예외와 구조는 `docs/backend/IMPLEMENTATION_NOTES.md`, 실행 방법은 `apps/api/README.md`를 읽는다.
-- 인증, 사례·TXT 주입, DB, 배포 결정을 바꿀 때는 관련 `docs/adr/`을 먼저 확인하고 결정 변경의 이유와 영향을 기록한다. 계약을 변경하면 API 코드와 `packages/contracts/`, 관련 문서를 함께 갱신한다.
+- 제품 범위는 `docs/기획/PRD.md`, 저장소 경계는 `docs/개발/ARCHITECTURE.md`, 현재 API 계약은 `docs/개발/backend/API_AND_DATA_CONTRACT.md`에서 확인한다. 구현상 예외와 구조는 `docs/개발/backend/IMPLEMENTATION_NOTES.md`, 실행 방법은 `apps/api/README.md`를 읽는다.
+- 인증, 사례·TXT 주입, DB, 배포 결정을 바꿀 때는 관련 `docs/개발/adr/`을 먼저 확인하고 결정 변경의 이유와 영향을 기록한다. 계약을 변경하면 API 코드와 `packages/contracts/`, 관련 문서를 함께 갱신한다.
 
 ## 코드 경계
 

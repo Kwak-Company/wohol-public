@@ -2,7 +2,7 @@
 
 ## 읽을 자료
 
-`docs/proposals/PRD-weekly-briefing.md`(전체), `docs/adr/0017-weekly-briefing-content.md`, `docs/adr/0013-guide-content-in-repo.md`, `docs/adr/0010-ga4-web-analytics.md`, `docs/sources/README.md`, `apps/web/AGENTS.md`, `docs/frontend/UI_GUIDE.md`, `docs/frontend/README.md`.
+`docs/기획/proposals/PRD-weekly-briefing.md`(전체), `docs/개발/adr/0017-weekly-briefing-content.md`, `docs/개발/adr/0013-guide-content-in-repo.md`, `docs/개발/adr/0010-ga4-web-analytics.md`, `docs/sources/README.md`, `apps/web/AGENTS.md`, `docs/개발/frontend/UI_GUIDE.md`, `docs/개발/frontend/README.md`.
 
 참고 코드: `apps/web/lib/guides.ts`, `apps/web/scripts/check-guides.mts`, `apps/web/app/guides/`(목록·상세·근거 영역·CSS), `apps/web/lib/analytics.ts`, `apps/web/app/nav-menu.tsx`, `apps/web/app/site-shell.tsx`, `apps/web/app/page.tsx`, 사이트맵이 있다면 그 파일.
 
@@ -34,7 +34,7 @@
    - `briefing_source_click` {week, tier}
    - `briefing_related_click` {week, target: href}
    - `briefing_home_card_click` {week}
-7. **문서**: `docs/frontend/README.md`에 브리핑 화면과 검색 노출 요구사항을 적는다.
+7. **문서**: `docs/개발/frontend/README.md`에 브리핑 화면과 검색 노출 요구사항을 적는다.
 8. **예시 회**: 동작 확인용 `content/briefings/2026-11-30.md` 1개를 둔다(내용에 "예시"라고 분명히 쓴다). Step 1에서 실제 회로 바꾸면서 지운다.
 9. 모바일(700px 이하)과 데스크톱에서 화면을 확인한다. 가로 스크롤이 없어야 한다.
 

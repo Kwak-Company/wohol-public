@@ -1,4 +1,4 @@
-// 계산기 회원 기록 API 호출(docs/backend/API_AND_DATA_CONTRACT.md "세컨 비자 계산기 기록 경로").
+// 계산기 회원 기록 API 호출(docs/개발/backend/API_AND_DATA_CONTRACT.md "세컨 비자 계산기 기록 경로").
 import {
   API_URLS,
   type CalculatorRecord as ServerRecord,

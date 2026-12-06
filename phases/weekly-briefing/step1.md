@@ -2,7 +2,7 @@
 
 ## 읽을 자료
 
-Step 0 결과, `docs/proposals/PRD-weekly-briefing.md`의 B1~B5, `docs/sources/README.md`, `docs/sources/australia-whm-417.md`, `apps/web/content/guides/`의 기존 가이드 목록(관련 링크 대상).
+Step 0 결과, `docs/기획/proposals/PRD-weekly-briefing.md`의 B1~B5, `docs/sources/README.md`, `docs/sources/australia-whm-417.md`, `apps/web/content/guides/`의 기존 가이드 목록(관련 링크 대상).
 
 ## 작업
 

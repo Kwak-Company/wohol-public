@@ -7,7 +7,7 @@ description: Use when the operator asks to import, inject, or update visa cases 
 
 운영자가 내보낸 카카오톡 TXT를 읽고 검토 JSONL을 만들어 운영 API로 미리보기 → 확정한다. 판정(신규·갱신·보류)은 이 스킬을 쓰는 에이전트가 초안을 만들고 운영자가 승인한다. CLI와 API는 판정을 만들지 않는다.
 
-배경: `apps/api/README.md` "누적 TXT 주입", ADR-012(체크포인트), ADR-014(관리자 API 키). 사고 대응: `docs/operations/ADMIN_KEY_RUNBOOK.md`.
+배경: `apps/api/README.md` "누적 TXT 주입", ADR-012(체크포인트), ADR-014(관리자 API 키). 사고 대응: `docs/개발/operations/ADMIN_KEY_RUNBOOK.md`.
 
 ## 준비 확인
 

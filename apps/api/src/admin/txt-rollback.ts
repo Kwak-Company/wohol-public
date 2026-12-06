@@ -2,7 +2,7 @@ import type { PoolClient } from 'pg';
 import { transaction } from '../db';
 
 /**
- * 특정 시각 이후의 TXT 주입을 통째로 되돌린다(docs/operations/ADMIN_KEY_RUNBOOK.md).
+ * 특정 시각 이후의 TXT 주입을 통째로 되돌린다(docs/개발/operations/ADMIN_KEY_RUNBOOK.md).
  * 관리자 키가 새거나 잘못된 데이터가 들어왔을 때 "그 시각 이전 상태"로 돌리는 용도다.
  *
  * 대상: since 이후 확정된 TXT 배치 + since 이후 만든 미확정(preview) 배치.

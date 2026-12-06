@@ -1,4 +1,4 @@
-// 워홀 비자 신청 따라하기(시안) 단계 데이터. docs/proposals/PRD-visa-apply-walkthrough.md
+// 워홀 비자 신청 따라하기(시안) 단계 데이터. docs/기획/proposals/PRD-visa-apply-walkthrough.md
 // screenCheckedOn이 null인 단계는 실제 화면을 아직 확인하지 않은 시안이다.
 // 비용·서류·신체검사 같은 규칙은 WALK_SOURCES의 공식 출처를 근거로 적는다(docs/sources/australia-whm-417-apply.md).
 // 예시 값은 모두 가짜다. 실제 개인정보를 적지 않는다.

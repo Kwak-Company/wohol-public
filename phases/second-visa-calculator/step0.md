@@ -2,7 +2,7 @@
 
 ## 읽을 자료
 
-`docs/proposals/PRD-second-visa-calculator.md`의 6.3, F1~F3, 6.5, 6.7, 6.8. `docs/sources/australia-whm-417.md`, `docs/sources/README.md`, `docs/sources/snapshots/specified-work-postcodes-2026-12-06.md`(우편번호 표 사본). `apps/web/AGENTS.md`. 실행 방식 참고: `apps/web/scripts/check-guides.mts`, `apps/web/lib/guides.ts`.
+`docs/기획/proposals/PRD-second-visa-calculator.md`의 6.3, F1~F3, 6.5, 6.7, 6.8. `docs/sources/australia-whm-417.md`, `docs/sources/README.md`, `docs/sources/snapshots/specified-work-postcodes-2026-12-06.md`(우편번호 표 사본). `apps/web/AGENTS.md`. 실행 방식 참고: `apps/web/scripts/check-guides.mts`, `apps/web/lib/guides.ts`.
 
 ## 작업
 

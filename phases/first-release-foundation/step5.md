@@ -2,7 +2,7 @@
 
 ## 현재 상태와 읽을 자료
 
-Step 4의 Compose·백업 결과를 먼저 확인한다. `docs/adr/0006-backup-deployment.md`, `docs/adr/0008-terraform-infrastructure.md`, `docs/adr/0009-production-deployment-choices.md`, `docs/operations/EC2_SECURITY.md`, `docs/ARCHITECTURE.md`, `docs/COMMIT_CONVENTION.md`, `phases/first-release-foundation/index.json`, `scripts/README.md`를 읽는다. 현재 `.github/workflows/`와 `.github/scripts/`에 구현 파일이 있으므로 동작과 검증 이력을 먼저 대조한다.
+Step 4의 Compose·백업 결과를 먼저 확인한다. `docs/개발/adr/0006-backup-deployment.md`, `docs/개발/adr/0008-terraform-infrastructure.md`, `docs/개발/adr/0009-production-deployment-choices.md`, `docs/개발/operations/EC2_SECURITY.md`, `docs/개발/ARCHITECTURE.md`, `docs/개발/COMMIT_CONVENTION.md`, `phases/first-release-foundation/index.json`, `scripts/README.md`를 읽는다. 현재 `.github/workflows/`와 `.github/scripts/`에 구현 파일이 있으므로 동작과 검증 이력을 먼저 대조한다.
 
 ## 작업
 

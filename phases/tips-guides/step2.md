@@ -2,7 +2,7 @@
 
 ## 읽을 자료
 
-Step 0 결과, `docs/proposals/PRD-tips-guides.md`의 G3, `docs/sources/README.md`.
+Step 0 결과, `docs/기획/proposals/PRD-tips-guides.md`의 G3, `docs/sources/README.md`.
 
 ## 작업
 

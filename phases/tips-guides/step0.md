@@ -2,7 +2,7 @@
 
 ## 읽을 자료
 
-`docs/PRD.md`의 "다음 범위", `docs/proposals/PRD-tips-guides.md`, `docs/adr/0013-guide-content-in-repo.md`, `docs/sources/README.md`, `apps/web/AGENTS.md`, `docs/frontend/UI_GUIDE.md`, `apps/web/app/site-shell.tsx`, `apps/web/app/layout.tsx`.
+`docs/기획/PRD.md`의 "다음 범위", `docs/기획/proposals/PRD-tips-guides.md`, `docs/개발/adr/0013-guide-content-in-repo.md`, `docs/sources/README.md`, `apps/web/AGENTS.md`, `docs/개발/frontend/UI_GUIDE.md`, `apps/web/app/site-shell.tsx`, `apps/web/app/layout.tsx`.
 
 ## 작업
 
@@ -22,7 +22,7 @@
    - 가장 오래된 확인일이 빌드 날짜 기준 30일을 넘으면 "최근 확인 전" 표시를 한다.
    - 고지 문구: "참고용 정보이며 법률 자문이 아닙니다. 공식 안내를 확인하세요."
 7. 상단 메뉴(`site-shell.tsx`)에 "꿀팁 가이드" 링크를 추가한다.
-8. `docs/frontend/README.md`에 가이드 화면과 검색 노출 요구사항을 기록한다.
+8. `docs/개발/frontend/README.md`에 가이드 화면과 검색 노출 요구사항을 기록한다.
 9. 동작 확인용 예시 가이드 1개를 둔다. Step 1에서 실제 글로 바꾼다.
 10. 모바일(700px 이하)과 데스크톱에서 화면을 확인한다.
 

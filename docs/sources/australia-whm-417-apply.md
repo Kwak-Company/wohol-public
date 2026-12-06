@@ -1,6 +1,6 @@
 # 호주 Working Holiday (subclass 417) 첫 비자 신청 절차 출처
 
-워홀 비자 신청 따라하기(`/guides/apply-417`, 시안)에 쓴 공식 안내와 실제 화면 확인 기록이다. 기획은 `docs/proposals/PRD-visa-apply-walkthrough.md`.
+워홀 비자 신청 따라하기(`/guides/apply-417`, 시안)에 쓴 공식 안내와 실제 화면 확인 기록이다. 기획은 `docs/기획/proposals/PRD-visa-apply-walkthrough.md`.
 
 ## 공식 출처
 

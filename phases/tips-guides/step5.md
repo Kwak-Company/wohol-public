@@ -2,7 +2,7 @@
 
 ## 읽을 자료
 
-`docs/proposals/PRD-tips-guides.md`의 G3·G7, `docs/sources/README.md`의 단톡 경험담 규칙, `docs/adr/0013-guide-content-in-repo.md`의 본문 상자.
+`docs/기획/proposals/PRD-tips-guides.md`의 G3·G7, `docs/sources/README.md`의 단톡 경험담 규칙, `docs/개발/adr/0013-guide-content-in-repo.md`의 본문 상자.
 
 ## 작업
 

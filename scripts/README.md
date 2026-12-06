@@ -1,6 +1,6 @@
 # 실행 도구
 
-`python scripts/execute.py <phase-name>`은 Phase step을 순서대로 독립 Claude Code CLI 세션(`claude -p`)에서 실행합니다. `--push`는 완료 후 브랜치를 origin에 푸시합니다. Python 3, Git, 로그인된 Claude Code CLI(`claude`)가 필요합니다. 실행기를 Codex에서 Claude Code로 바꾼 이유는 [ADR-016](../docs/adr/0016-step-runner-claude-code.md)에 있습니다.
+`python scripts/execute.py <phase-name>`은 Phase step을 순서대로 독립 Claude Code CLI 세션(`claude -p`)에서 실행합니다. `--push`는 완료 후 브랜치를 origin에 푸시합니다. Python 3, Git, 로그인된 Claude Code CLI(`claude`)가 필요합니다. 실행기를 Codex에서 Claude Code로 바꾼 이유는 [ADR-016](../docs/개발/adr/0016-step-runner-claude-code.md)에 있습니다.
 
 계획과 인덱스 형식은 [`phases/README.md`](../phases/README.md)를 참고합니다. 실행기는 Claude 응답 대신 `verify` 명령의 종료 코드로 완료를 결정합니다.
 

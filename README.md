@@ -31,11 +31,11 @@ https://wohol.co.kr/
 | --- | --- |
 | 프론트엔드 | Next.js 15 (App Router), React 19, TypeScript |
 | 백엔드 | NestJS 11, Prisma 7, PostgreSQL 17 |
-| 인증 | 카카오 로그인 + JWT ([ADR-004](docs/adr/0004-kakao-jwt-auth.md)) |
-| 콘텐츠 | 가이드·주간 브리핑을 저장소의 Markdown으로 관리하고 빌드 때 검사 ([ADR-013](docs/adr/0013-guide-content-in-repo.md), [ADR-017](docs/adr/0017-weekly-briefing-content.md)) |
-| 인프라 | AWS EC2(ARM) 한 대, Docker Compose, Caddy, Terraform ([ADR-008](docs/adr/0008-terraform-infrastructure.md), [ADR-009](docs/adr/0009-production-deployment-choices.md)) |
-| 배포 | GitHub Actions → ECR → SSM Run Command, 변경된 서비스만 배포 ([ADR-006](docs/adr/0006-backup-deployment.md)) |
-| 분석 | GA4 ([ADR-010](docs/adr/0010-ga4-web-analytics.md)) |
+| 인증 | 카카오 로그인 + JWT ([ADR-004](docs/개발/adr/0004-kakao-jwt-auth.md)) |
+| 콘텐츠 | 가이드·주간 브리핑을 저장소의 Markdown으로 관리하고 빌드 때 검사 ([ADR-013](docs/개발/adr/0013-guide-content-in-repo.md), [ADR-017](docs/개발/adr/0017-weekly-briefing-content.md)) |
+| 인프라 | AWS EC2(ARM) 한 대, Docker Compose, Caddy, Terraform ([ADR-008](docs/개발/adr/0008-terraform-infrastructure.md), [ADR-009](docs/개발/adr/0009-production-deployment-choices.md)) |
+| 배포 | GitHub Actions → ECR → SSM Run Command, 변경된 서비스만 배포 ([ADR-006](docs/개발/adr/0006-backup-deployment.md)) |
+| 분석 | GA4 ([ADR-010](docs/개발/adr/0010-ga4-web-analytics.md)) |
 
 ## 구조
 
@@ -46,7 +46,7 @@ https://wohol.co.kr/
 | `packages/contracts/` | 웹과 API가 함께 쓰는 API 계약 타입 |
 | `deploy/` | 서버의 Compose 파일, Caddy 설정, 배포·백업 스크립트 |
 | `infra/` | AWS 인프라 Terraform (`bootstrap/`: 상태 버킷·OIDC, `main/`: 서버·네트워크·ECR·IAM) |
-| `docs/` | 제품 요구사항([PRD](docs/PRD.md)), [아키텍처](docs/ARCHITECTURE.md), [ADR](docs/adr/), 프론트·백엔드 문서, 출처 대장, 운영 문서 |
+| `docs/` | 제품 요구사항([PRD](docs/기획/PRD.md)), [아키텍처](docs/개발/ARCHITECTURE.md), [ADR](docs/개발/adr/), 프론트·백엔드 문서, 출처 대장, 운영 문서 |
 | `phases/` | 요구사항별 구현 단계와 진행 상태 |
 | `.agents/skills/` | 저장소 스킬 (harness, TXT 사례 주입, 주간 뉴스 작성 등) |
 | `scripts/execute.py` | Claude Code CLI 기반 단계 실행기 |
@@ -74,7 +74,7 @@ pnpm --filter web check:guides     # 가이드 머리말·근거 검사
 pnpm --filter web check:briefings  # 주간 브리핑 검사
 ```
 
-자세한 내용은 [프론트엔드 문서](docs/frontend/README.md), [백엔드 문서](docs/backend/README.md), [배포 문서](docs/operations/DEPLOYMENT.md)를 참고하세요.
+자세한 내용은 [프론트엔드 문서](docs/개발/frontend/README.md), [백엔드 문서](docs/개발/backend/README.md), [배포 문서](docs/개발/operations/DEPLOYMENT.md)를 참고하세요.
 
 ## 서버 스펙
 
@@ -94,6 +94,6 @@ pnpm --filter web check:briefings  # 주간 브리핑 검사
 
 ## 개발 흐름
 
-[harness_framework](https://github.com/jha0313/harness_framework)를 참고했습니다. Claude Code에서는 `/harness`, Codex에서는 `$harness`로 저장소 스킬을 호출합니다. 스킬은 요구사항의 계획 파일을 만들고, [`scripts/execute.py`](scripts/execute.py)가 Claude Code CLI(`claude -p`)로 단계를 실행합니다([ADR-016](docs/adr/0016-step-runner-claude-code.md)).
+[harness_framework](https://github.com/jha0313/harness_framework)를 참고했습니다. Claude Code에서는 `/harness`, Codex에서는 `$harness`로 저장소 스킬을 호출합니다. 스킬은 요구사항의 계획 파일을 만들고, [`scripts/execute.py`](scripts/execute.py)가 Claude Code CLI(`claude -p`)로 단계를 실행합니다([ADR-016](docs/개발/adr/0016-step-runner-claude-code.md)).
 
-커밋 메시지는 [커밋 규칙](docs/COMMIT_CONVENTION.md)을 따릅니다.
+커밋 메시지는 [커밋 규칙](docs/개발/COMMIT_CONVENTION.md)을 따릅니다.

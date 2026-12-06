@@ -2,7 +2,7 @@
 
 ## 읽을 자료
 
-`docs/PRD.md`, `docs/ARCHITECTURE.md`, `docs/adr/0001-frontend-framework.md`, `docs/adr/0002-relational-database.md`, `apps/web/AGENTS.md`, `apps/api/AGENTS.md`, `docs/frontend/UI_GUIDE.md`, `docs/backend/README.md`.
+`docs/기획/PRD.md`, `docs/개발/ARCHITECTURE.md`, `docs/개발/adr/0001-frontend-framework.md`, `docs/개발/adr/0002-relational-database.md`, `apps/web/AGENTS.md`, `apps/api/AGENTS.md`, `docs/개발/frontend/UI_GUIDE.md`, `docs/개발/backend/README.md`.
 
 ## 작업
 

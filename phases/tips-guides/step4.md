@@ -2,7 +2,7 @@
 
 ## 읽을 자료
 
-`docs/proposals/PRD-tips-guides.md`의 G6, `docs/adr/0015-guide-views-and-comments.md`, `docs/adr/0011-admin-api.md`, `apps/api/AGENTS.md`, `apps/api/src/feedback/`(로그인 회원 쓰기 예시), Step 3 결과.
+`docs/기획/proposals/PRD-tips-guides.md`의 G6, `docs/개발/adr/0015-guide-views-and-comments.md`, `docs/개발/adr/0011-admin-api.md`, `apps/api/AGENTS.md`, `apps/api/src/feedback/`(로그인 회원 쓰기 예시), Step 3 결과.
 
 ## 작업
 

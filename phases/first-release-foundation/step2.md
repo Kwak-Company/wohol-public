@@ -1,14 +1,14 @@
 # Step 2 — case-model-and-public-status
 
-상세 구현 계약: `docs/backend/API_AND_DATA_CONTRACT.md`의 사례 경로, 회원 차수별 1건 유일성 및 `VisaStage`/`MIN_APPLICATION_GAP_DAYS` 상수에 따른 88일·179일 신청일 간격, PostgreSQL 제약·인덱스·마이그레이션 순서와 120일 집계 SQL을 따른다.
+상세 구현 계약: `docs/개발/backend/API_AND_DATA_CONTRACT.md`의 사례 경로, 회원 차수별 1건 유일성 및 `VisaStage`/`MIN_APPLICATION_GAP_DAYS` 상수에 따른 88일·179일 신청일 간격, PostgreSQL 제약·인덱스·마이그레이션 순서와 120일 집계 SQL을 따른다.
 
 ## 읽을 자료
 
-Step 1 결과, `docs/PRD.md`, `docs/adr/0002-relational-database.md`, `docs/adr/0005-case-import.md`, `docs/frontend/UI_GUIDE.md`, 양쪽 앱 `AGENTS.md`.
+Step 1 결과, `docs/기획/PRD.md`, `docs/개발/adr/0002-relational-database.md`, `docs/개발/adr/0005-case-import.md`, `docs/개발/frontend/UI_GUIDE.md`, 양쪽 앱 `AGENTS.md`.
 
 ## 작업
 
-PostgreSQL 마이그레이션으로 회원, 사례, 출처, 상태 변경 이력, TXT 주입 배치를 모델링한다. 차수·신청일·의료 여부·대기/승인 및 해당 날짜, 선택 필드를 PRD와 일치시킨다. 회원이 자기 사례를 등록·수정하는 API와 익명 공개 현황 API의 계약을 `docs/backend/`에 기록한다. 승인 사례의 가장 늦은 신청일, 신청일별 승인·유효 대기 건수, 최근 승인일, 평균 승인 기간과 표본 수를 같은 규칙으로 두 출처에서 계산한다. 대기 마지막 확인 후 120일이 지나면 현재 건수에서 제외한다. 웹에 해당 조회를 연결한다.
+PostgreSQL 마이그레이션으로 회원, 사례, 출처, 상태 변경 이력, TXT 주입 배치를 모델링한다. 차수·신청일·의료 여부·대기/승인 및 해당 날짜, 선택 필드를 PRD와 일치시킨다. 회원이 자기 사례를 등록·수정하는 API와 익명 공개 현황 API의 계약을 `docs/개발/backend/`에 기록한다. 승인 사례의 가장 늦은 신청일, 신청일별 승인·유효 대기 건수, 최근 승인일, 평균 승인 기간과 표본 수를 같은 규칙으로 두 출처에서 계산한다. 대기 마지막 확인 후 120일이 지나면 현재 건수에서 제외한다. 웹에 해당 조회를 연결한다.
 
 ## 완료 조건
 

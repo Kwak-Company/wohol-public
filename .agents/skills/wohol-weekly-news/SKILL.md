@@ -7,7 +7,7 @@ description: Use when writing and publishing the next weekly "호주 뉴스" iss
 
 다음 회 파일 하나와 출처 기록을 만들고, 스스로 재검토한 뒤 모든 게시 조건(8절)을 통과하면 PR을 main에 머지해 게시한다(2026-12-06 운영자 결정, PRD-weekly-briefing §6, ADR-017). 사람이 확인하지 않고 공개되므로, 확실하지 않은 소식은 싣지 않는 쪽을 고른다. 조건 하나라도 못 넘으면 머지하지 않고 PR로 남긴다.
 
-먼저 읽는다: `docs/proposals/PRD-weekly-briefing.md`(B1~B5), `docs/sources/README.md`, `docs/sources/australia-news-briefing.md`, `apps/web/content/briefings/`의 가장 최근 파일, `apps/web/lib/briefings.ts`(파일 형식 검증).
+먼저 읽는다: `docs/기획/proposals/PRD-weekly-briefing.md`(B1~B5), `docs/sources/README.md`, `docs/sources/australia-news-briefing.md`, `apps/web/content/briefings/`의 가장 최근 파일, `apps/web/lib/briefings.ts`(파일 형식 검증).
 
 ## 1. 회차 정하기
 
@@ -84,7 +84,7 @@ pnpm build
 
 ## 8. 커밋, PR, 게시
 
-- 커밋: `[FE] feat: <YYYY-MM-DD> 호주 뉴스 추가` (`docs/COMMIT_CONVENTION.md`).
+- 커밋: `[FE] feat: <YYYY-MM-DD> 호주 뉴스 추가` (`docs/개발/COMMIT_CONVENTION.md`).
 - `news/<YYYY-MM-DD>` 브랜치를 푸시하고 main 대상 PR을 연다. 제목: `<title>`.
 - PR 본문:
   - 실은 소식 목록(등급, 제목, 확인한 원문 URL, 재검토 결과)

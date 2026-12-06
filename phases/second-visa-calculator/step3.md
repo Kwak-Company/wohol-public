@@ -2,7 +2,7 @@
 
 ## 읽을 자료
 
-`docs/proposals/PRD-second-visa-calculator.md`의 F5, 6.2의 4~5번. Step 1 결과(`apps/web/app/second-visa-calculator/`), Step 2의 API 계약(`docs/backend/API_AND_DATA_CONTRACT.md`, `packages/contracts/src/index.ts`). 개인정보처리방침 `apps/web/app/privacy/page.tsx`, 로그인 상태 확인 방식(`apps/web/app/auth-nav.tsx`).
+`docs/기획/proposals/PRD-second-visa-calculator.md`의 F5, 6.2의 4~5번. Step 1 결과(`apps/web/app/second-visa-calculator/`), Step 2의 API 계약(`docs/개발/backend/API_AND_DATA_CONTRACT.md`, `packages/contracts/src/index.ts`). 개인정보처리방침 `apps/web/app/privacy/page.tsx`, 로그인 상태 확인 방식(`apps/web/app/auth-nav.tsx`).
 
 ## 작업
 

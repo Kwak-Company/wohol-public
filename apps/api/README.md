@@ -1,6 +1,6 @@
 # 워홀닷컴 API
 
-NestJS API와 Prisma 모델 기반 PostgreSQL 마이그레이션입니다. 모든 경로는 `/api/v1` 아래에 있습니다. 계약은 `docs/backend/API_AND_DATA_CONTRACT.md`를 따릅니다.
+NestJS API와 Prisma 모델 기반 PostgreSQL 마이그레이션입니다. 모든 경로는 `/api/v1` 아래에 있습니다. 계약은 `docs/개발/backend/API_AND_DATA_CONTRACT.md`를 따릅니다.
 
 ## 실행
 
@@ -28,7 +28,7 @@ pnpm --filter api import:txt confirm --room '실제 톡방 이름' --source expo
 
 방별 체크포인트는 마지막으로 처리한 메시지 시각이다(ADR-012). 새 파일은 그 시각을 포함하기만 하면 어느 기기에서 내보냈든 이어 받습니다. 시각 체크포인트가 없는 기존 방은 처음 한 번 `--since`로 시작 시각을 지정합니다. 운영 서버에서는 `scripts/admin-import.mjs`의 `cases`·`preview`·`confirm`으로 같은 일을 합니다. 인증은 관리자 API 키(`~/.wohol-admin-key` 또는 `WOHOL_ADMIN_KEY`)를 쓰고, 키가 없으면 로그인 쿠키를 씁니다.
 
-관리자 API 키 발급·폐기(`admin:key`)와 특정 시각 이후 TXT 주입 되돌리기(`admin:rollback`)는 운영 DB에 `wohol_ops`로 연결해서 실행합니다. 절차는 `docs/operations/ADMIN_KEY_RUNBOOK.md`를 따릅니다.
+관리자 API 키 발급·폐기(`admin:key`)와 특정 시각 이후 TXT 주입 되돌리기(`admin:rollback`)는 운영 DB에 `wohol_ops`로 연결해서 실행합니다. 절차는 `docs/개발/operations/ADMIN_KEY_RUNBOOK.md`를 따릅니다.
 
 미리보기에는 파일 해시·메시지 체크포인트(`firstNewMessageAt`, `checkpointAfterConfirm`)·후보 수·갱신 전후·중복 및 누락 의심을 표시합니다. 확정은 파일 해시와 직전 확정 체크포인트를 재확인한 뒤 단일 트랜잭션에서 실행합니다. 원본 TXT, 닉네임, 카카오 토큰은 DB에 저장하지 않습니다. 동일 원본 재확정은 기존 결과를 반환합니다. 기존 사례와 모호하게 겹치는 후보는 JSONL에서 `hold`로 분류해 검토하십시오.
 

@@ -2,7 +2,7 @@
 
 ## 읽을 자료
 
-Step 0 결과, `docs/proposals/PRD-second-visa-calculator.md`의 F6과 6.4, `docs/sources/australia-whm-417.md`.
+Step 0 결과, `docs/기획/proposals/PRD-second-visa-calculator.md`의 F6과 6.4, `docs/sources/australia-whm-417.md`.
 
 ## 작업
 

@@ -2,7 +2,7 @@
 
 ## 읽을 자료
 
-`docs/proposals/PRD-second-visa-calculator.md`의 6.1, 6.2, F4~F8. `apps/web/AGENTS.md`, `docs/frontend/`, `docs/adr/0010-ga4-web-analytics.md`. Step 0 결과(`apps/web/lib/second-visa/`). 기존 화면: `apps/web/app/site-shell.tsx`, `apps/web/app/page.tsx`, `apps/web/app/ui/`, `apps/web/content/guides/second-third-whm-changes.md`.
+`docs/기획/proposals/PRD-second-visa-calculator.md`의 6.1, 6.2, F4~F8. `apps/web/AGENTS.md`, `docs/개발/frontend/`, `docs/개발/adr/0010-ga4-web-analytics.md`. Step 0 결과(`apps/web/lib/second-visa/`). 기존 화면: `apps/web/app/site-shell.tsx`, `apps/web/app/page.tsx`, `apps/web/app/ui/`, `apps/web/content/guides/second-third-whm-changes.md`.
 
 ## 작업
 

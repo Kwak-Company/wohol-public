@@ -1,5 +1,5 @@
 /* 호주 뉴스(주간 브리핑). 가이드 화면(guides.css)의 헤더·콘텐츠 폭·묶음 제목·한 줄 목록을 함께 쓴다.
-   색·면·글자는 docs/frontend/DESIGN.md를 따른다. */
+   색·면·글자는 docs/개발/frontend/DESIGN.md를 따른다. */
 .briefing-issue,
 .briefing-past {
   word-break: keep-all;
