@@ -40,7 +40,7 @@ const PAGE_LINKS: PageLink[] = [
   },
   {
     href: '/second-visa-calculator',
-    label: '근무일 계산기',
+    label: '세컨·써드 근무일 계산기',
     emoji: 'spiral-calendar',
     match: (path) => path.startsWith('/second-visa-calculator'),
   },

@@ -109,7 +109,7 @@ export default async function Home({
         <Link href="/second-visa-calculator" className="calc-banner">
           <span className="calc-banner-copy">
             <span className="section-eyebrow">세컨 · 써드 준비 중이라면</span>
-            <strong>세컨 비자 근무일 계산기</strong>
+            <strong>세컨·써드 비자 근무일 계산기</strong>
             <span>
               2월 28일까지 88일로 바로 신청할 수 있을까, 3월부터 120일을 채워야 할까? 근무 기간을
               넣으면 인정 일수와 남은 일수를 계산해요.

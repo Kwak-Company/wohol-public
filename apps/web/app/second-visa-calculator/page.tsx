@@ -25,14 +25,14 @@ import './calculator.css';
 // "최근 확인 전" 표시가 날짜에 따라 바뀌므로 하루마다 다시 만든다.
 export const revalidate = 86400;
 
-const TITLE = '세컨 비자 근무일 계산기 (88일·120일)';
+const TITLE = '세컨·써드 비자 근무일 계산기 (88일·120일·179일)';
 const DESCRIPTION =
   '근무 기간을 넣으면 세컨 88일·120일, 써드 179일 기준으로 인정 일수와 남은 일수를 계산해요. 2027년 2월 28일 마감 전 바로 신청할 수 있는지, 3월 1일부터 등록·초청 후 세컨 120일을 채울 수 있는지 확인하세요.';
 
 export const metadata: Metadata = {
   title: `${TITLE} | 워홀닷컴`,
   description: DESCRIPTION,
-  openGraph: { type: 'website', title: '세컨 비자 근무일 계산기', description: DESCRIPTION },
+  openGraph: { type: 'website', title: '세컨·써드 비자 근무일 계산기', description: DESCRIPTION },
 };
 
 export default function SecondVisaCalculatorPage() {
@@ -45,8 +45,8 @@ export default function SecondVisaCalculatorPage() {
     <SiteShell>
       <header className="form-hero calc-hero">
         <span className="calc-eyebrow">세컨 88일 · 120일 · 써드 179일</span>
-        <h1>세컨 비자 근무일 계산기</h1>
-        <p className="calc-hero-lead">써드 비자 일수도 계산할 수 있어요</p>
+        <h1>세컨·써드 비자 근무일 계산기</h1>
+        <p className="calc-hero-lead">근무 기간을 넣으면 남은 일수를 알려드려요</p>
       </header>
 
       <main className="calc-main">

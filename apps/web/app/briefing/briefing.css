@@ -95,9 +95,7 @@
   color: #2368df;
 }
 .news-lead:hover,
-.news-lead:focus-visible,
-.news-list-item:hover,
-.news-list-item:focus-visible {
+.news-lead:focus-visible {
   background: #f8f9fa;
 }
 .news-list {
@@ -114,8 +112,14 @@
   align-items: center;
   gap: 16px;
   padding: 20px 28px;
+  /* 기사마다 흰 바탕을 직접 둬서, 마우스를 올린 기사 한 줄만 회색이 되게 한다. */
+  background: #fff;
   color: #191f28;
   transition: background 0.15s;
+}
+.news-list-item:hover,
+.news-list-item:focus-visible {
+  background: #f8f9fa;
 }
 .news-list-text {
   display: grid;
