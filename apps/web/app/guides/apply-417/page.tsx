@@ -224,7 +224,7 @@ export default function ApplyWalkthroughPage() {
             <span className="walk-legend-ko">파란 글씨</span> 한국어 뜻
           </li>
           <li>
-            <span className="walk-legend-value">주황 칸</span> 넣을 값(예시는 가짜)
+            <span className="walk-legend-value">갈색 글씨</span> 넣을 값(예시는 가짜)
           </li>
           <li>
             <span className="walk-legend-button">주황 테두리</span> 누를 버튼
