@@ -111,3 +111,6 @@
 - `/robots.txt`(`app/robots.ts`)는 `/admin`, `/api/`만 막고 사이트맵 위치를 알린다.
 - 로그인·입력 화면(`/login`, `/account`, `/welcome`, `/cases/new`, `/feedback`, `/admin`)은 `robots: { index: false }` 메타 태그로 검색에서 뺀다. robots.txt로 막으면 검색엔진이 noindex를 읽지 못해 이미 색인된 주소가 남으므로 막지 않는다. 클라이언트 컴포넌트 화면은 같은 폴더의 `layout.tsx`에 metadata를 둔다.
 - 네이버 서치어드바이저 소유 확인 값은 `lib/site.ts`의 `NAVER_SITE_VERIFICATION`에 둔다(공개 값). 비어 있으면 메타 태그를 넣지 않는다. 구글 서치콘솔은 가비아 DNS의 TXT 레코드로 도메인 소유를 확인하므로 코드 변경이 없다.
+- 검색 콘솔 등록 현황(2026-12-07 확인):
+  - 구글 서치콘솔: 도메인 속성 `sc-domain:wohol.co.kr`에 `https://wohol.co.kr/sitemap.xml`을 2026-12-06에 제출했다. 같은 날 읽기 성공, 발견된 페이지 14개. 확인 당시 실적·색인 보고서는 아직 처리 중이었다. GA4 속성과는 아직 연결하지 않았다(GA4 관리 → 제품 링크 → Search Console 링크).
+  - 네이버 서치어드바이저: 소유 확인 메타 태그는 있지만 사이트맵 제출 여부는 확인하지 못했다. 확인하면 제출일을 여기에 적는다.
