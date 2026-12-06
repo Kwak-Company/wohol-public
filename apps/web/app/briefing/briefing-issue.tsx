@@ -3,60 +3,67 @@ import { formatDate } from '../../lib/content-common';
 import { articlePath, type Briefing, orderedItems, renderBriefingNote } from '../../lib/briefings';
 import { BriefingRelatedLink, BriefingViewTracker } from './briefing-tracking';
 
-/** 파란 헤더: 작은 글씨(목록으로 가는 링크 또는 기능 이름), 회 제목, 한 줄 요약, 기준일. */
-export function BriefingHero({ briefing, backLink }: { briefing: Briefing; backLink: boolean }) {
-  return (
-    <header className="form-hero guide-hero briefing-hero">
-      {backLink ? (
-        <Link href="/briefing" className="eyebrow guide-back">
-          호주 뉴스
-        </Link>
-      ) : (
-        <span className="eyebrow">호주 뉴스</span>
-      )}
-      <h1>{briefing.title}</h1>
-      <p className="guide-hero-lead">{briefing.summary}</p>
-      <p className="guide-hero-meta">
-        <span>{formatDate(briefing.publishedOn)} 기준</span>
-      </p>
-    </header>
-  );
-}
-
-/** 한 회의 본문. 고지 → 뉴스 한 목록(한 줄 행, 누르면 기사 페이지) → 다가오는 일정 → 운영자 한마디. */
-export function BriefingIssue({ briefing }: { briefing: Briefing }) {
+/** 한 회 화면(뉴스앱형, 2026-12-07 운영자 결정). 기사 페이지와 같은 760px 가운데 단이다.
+ *  머리(호주 뉴스 · 회 제목 · 날짜) → 대표 기사 카드 → 나머지 기사 목록 → 다가오는 일정 → 운영자 한마디 → 고지. */
+export function BriefingIssue({ briefing, backLink }: { briefing: Briefing; backLink: boolean }) {
   const { week } = briefing;
   // 운영자 한마디는 운영자가 저장소에 커밋한 Markdown이다. 사용자 입력이 아니다.
   const note = renderBriefingNote(briefing.body);
+  // 순서는 파일의 등급(must → life → big)을 따르고, 맨 앞 기사를 크게 보여준다.
+  const [lead, ...rest] = orderedItems(briefing);
+  const date = briefing.publishedOn.replaceAll('-', '.');
 
   return (
-    <article className="briefing-issue">
+    <article className="news-issue">
       <BriefingViewTracker week={week} />
-      <p className="briefing-notice" role="note">
-        {briefing.publishedOn} 기준으로 정리한 소식입니다. 자세한 내용은 원문을 확인하세요.
-      </p>
+      <header className="news-issue-head">
+        {backLink ? (
+          <Link href="/briefing" className="news-eyebrow">
+            호주 뉴스
+          </Link>
+        ) : (
+          <p className="news-eyebrow">호주 뉴스</p>
+        )}
+        <h1 className="news-issue-title">{briefing.title}</h1>
+        <p className="news-meta">
+          <time dateTime={briefing.publishedOn}>{date}</time>
+          <span aria-hidden="true">·</span>
+          <span>뉴스 {briefing.items.length}개</span>
+        </p>
+      </header>
 
-      {/* 분류 제목 없이 한 목록으로 보여준다. 순서는 파일의 등급(must → life → big)을 따른다. */}
-      <section className="guide-group briefing-group" aria-labelledby={`briefing-${week}-news`}>
-        <h2 id={`briefing-${week}-news`}>이번 주 뉴스</h2>
-        <ul className="guide-rows">
-          {orderedItems(briefing).map((item) => (
+      {lead && (
+        <Link href={articlePath(week, lead.slug)} className="news-card news-lead">
+          <span className="news-meta">
+            <span className="news-chip">{lead.category}</span>
+            <time dateTime={briefing.publishedOn}>{date}</time>
+          </span>
+          <span className="news-lead-title">{lead.title}</span>
+          <span className="news-lead-summary">{lead.summary}</span>
+          <span className="news-lead-more">
+            기사 읽기 <span aria-hidden="true">→</span>
+          </span>
+        </Link>
+      )}
+
+      {rest.length > 0 && (
+        <ul className="news-card news-list" aria-label="이번 주 다른 뉴스">
+          {rest.map((item) => (
             <li key={item.slug}>
-              <Link href={articlePath(week, item.slug)} className="guide-row">
-                <span className="guide-row-text">
-                  <span className="guide-row-title">{item.title}</span>
-                  <span className="guide-row-desc">{item.summary}</span>
+              <Link href={articlePath(week, item.slug)} className="news-list-item">
+                <span className="news-list-text">
+                  <span className="news-chip">{item.category}</span>
+                  <span className="news-list-title">{item.title}</span>
+                  <span className="news-list-summary">{item.summary}</span>
                 </span>
-                <span className="guide-row-meta">
-                  <span className="guide-row-arrow" aria-hidden="true">
-                    ›
-                  </span>
+                <span className="news-list-arrow" aria-hidden="true">
+                  ›
                 </span>
               </Link>
             </li>
           ))}
         </ul>
-      </section>
+      )}
 
       {briefing.upcoming.length > 0 && (
         <section
@@ -103,6 +110,11 @@ export function BriefingIssue({ briefing }: { briefing: Briefing }) {
           <div className="briefing-note guide-body" dangerouslySetInnerHTML={{ __html: note }} />
         </section>
       )}
+
+      <p className="briefing-notice" role="note">
+        {formatDate(briefing.publishedOn)} 기준으로 정리한 소식이에요. 자세한 내용은 각 기사의
+        원문을 확인하세요.
+      </p>
     </article>
   );
 }

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { loadBriefings } from '../../lib/briefings';
 import { formatDate } from '../../lib/content-common';
 import SiteShell from '../site-shell';
-import { BriefingHero, BriefingIssue } from './briefing-issue';
+import { BriefingIssue } from './briefing-issue';
 import '../form-page.css';
 import '../guides/guides.css';
 import './briefing.css';
@@ -25,13 +25,12 @@ export default function BriefingIndex() {
   if (!latest) {
     return (
       <SiteShell>
-        <header className="form-hero guide-hero briefing-hero">
-          <span className="eyebrow">호주 뉴스</span>
-          <h1>호주 뉴스</h1>
-          <p className="guide-hero-lead">{DESCRIPTION}</p>
-        </header>
-        <main className="guide-detail-main">
-          <p className="briefing-empty">첫 브리핑을 준비하고 있어요. 곧 올라옵니다.</p>
+        <main className="guide-detail-main news-main">
+          <header className="news-issue news-issue-head">
+            <p className="news-eyebrow">호주 뉴스</p>
+            <h1 className="news-issue-title">호주 뉴스</h1>
+            <p className="briefing-empty">첫 뉴스를 준비하고 있어요. 곧 올라와요.</p>
+          </header>
         </main>
       </SiteShell>
     );
@@ -39,9 +38,8 @@ export default function BriefingIndex() {
 
   return (
     <SiteShell>
-      <BriefingHero briefing={latest} backLink={false} />
-      <main className="guide-detail-main briefing-main">
-        <BriefingIssue briefing={latest} />
+      <main className="guide-detail-main news-main">
+        <BriefingIssue briefing={latest} backLink={false} />
 
         {past.length > 0 && (
           <section className="briefing-past" aria-labelledby="briefing-past-title">

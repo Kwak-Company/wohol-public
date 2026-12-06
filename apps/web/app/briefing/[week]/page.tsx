@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { loadBriefings } from '../../../lib/briefings';
 import SiteShell from '../../site-shell';
-import { BriefingHero, BriefingIssue } from '../briefing-issue';
+import { BriefingIssue } from '../briefing-issue';
 import '../../form-page.css';
 import '../../guides/guides.css';
 import '../briefing.css';
@@ -37,11 +37,10 @@ export default async function BriefingWeek({ params }: { params: Params }) {
 
   return (
     <SiteShell>
-      <BriefingHero briefing={briefing} backLink />
-      <main className="guide-detail-main briefing-main">
-        <BriefingIssue briefing={briefing} />
+      <main className="guide-detail-main news-main">
+        <BriefingIssue briefing={briefing} backLink />
         <nav className="guide-related briefing-nav" aria-label="다른 화면">
-          <Link href="/briefing">최신 브리핑 보기</Link>
+          <Link href="/briefing">최신 호주 뉴스 보기</Link>
           <Link href="/guides">궁금한 워홀 정보 보기</Link>
         </nav>
       </main>
