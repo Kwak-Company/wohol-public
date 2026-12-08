@@ -78,6 +78,11 @@
 | `briefing_related_click`   | `week`, `target`(내부 경로)                                                | 관련 화면 버튼·일정 링크를 누를 때                  |
 | `briefing_home_card_click` | `week`, `position`(1부터 센 소식 순서, 라벨은 `all`), `tier`(라벨은 `all`) | 홈 맨 위 띠를 누를 때                               |
 
+### GA4 속성 설정 (코드 밖)
+
+- 측정 ID `G-THH02EBRB0`의 Google 태그는 Tag Manager 컨테이너로 바뀌어 있다. 태그 설정을 바꾸면 Tag Manager에서 Submit으로 새 버전을 게시해야 사이트에 반영된다. 되돌릴 때는 Versions 탭에서 이전 버전을 다시 게시한다.
+- 원치 않는 추천 목록: "추천 도메인에 `kakao.com` 포함". 카카오 로그인(`kauth.kakao.com`, `accounts.kakao.com`)에서 돌아온 방문이 새 유입(Organic Social·referral)으로 잡혀 세션이 부풀고 원래 유입 경로가 지워져서 넣었다. 2026-12-08 컨테이너 Version 2로 게시했고, 그 전 데이터에는 카카오 유입이 남아 있다.
+
 ### 검색 노출
 
 - `/briefing`과 각 회는 빌드 시점에 정적 HTML로 만든다. 항목 요약과 원문 링크가 HTML에 그대로 들어간다.
